@@ -71,6 +71,26 @@
       "repository": "ElvUI-WotLK/ElvUI",
       "directory": "_ElvUI_WotLK",
       "commit": "58ea24f7979740221389ce09685eb445723a6346"
+    },
+    {
+      "repository": "mortoize/RaidCooldowns-WOTLK",
+      "directory": "Mortoizes_RaidCooldowns",
+      "commit": "b4eea6e32a8903a51cf6fdd6daa039cb992fad43"
+    },
+    {
+      "repository": "mortoize/GRM-WOTLK",
+      "directory": "ElvUI_GRM",
+      "commit": "17e5b50c0e55ce5974b43545b5395df3b5e56292"
+    },
+    {
+      "repository": "mortoize/InspectData-WOTLK",
+      "directory": "ElvUI_InspectData",
+      "commit": "3c2f1fc8c2232a3199173c6ed9791a9546fb5ae2"
+    },
+    {
+      "repository": "mortoize/GearLens-WOTLK",
+      "directory": "ElvUI_GearLens",
+      "commit": "71f3a4e8620b869bbf59ef6026f217bff658734e"
     }
   ],
   "dependency_addons": [
