@@ -4,6 +4,13 @@ Native calendar and raid event coordination integrated with the Mortoize ecosyst
 
 Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.1.1-RC3.
 
+<!-- installer-download:start -->
+**Telepíthető ZIP letöltése:** [RaidHelper-WOTLK-0.1.1-RC3.zip](https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.1-RC3/RaidHelper-WOTLK-0.1.1-RC3.zip)
+
+[Kiadási leírás és SHA256 ellenőrzőösszeg](https://github.com/mortoize/RaidHelper-WOTLK/releases/tag/v0.1.1-RC3). Ez RC/beta prerelease; a ZIP tartós kiadási melléklet, bejelentkezés nélkül letölthető. A GitHub `releases/latest` rövidítése nem listáz prerelease-t. Az automatikus **Source code (zip)** fejlesztői forrás, nem a telepítő.
+<!-- installer-download:end -->
+
+
 A Releases oldal telepítő ZIP-jének addonmappáit másold az Interface/AddOns alá, teljesen bezárt játék mellett. A WTF/SavedVariables megmarad. A Source és Development könyvtár fejlesztői forrás, nem telepítési burkolómappa.
 
 A kötelező és opcionális függések külön szerepelnek a TOC-kban. Az offline CI nem natív render-, combat- vagy FPS-igazolás. Részletek: [README](../README.md), [tesztek](../TESTING.md), [licencek](../THIRD_PARTY_NOTICES.md).

@@ -5,6 +5,12 @@ Native calendar and raid event coordination integrated with the Mortoize ecosyst
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 Current version: **0.1.1-RC3** (prerelease).
 
+<!-- installer-download:start -->
+**Download the installable ZIP:** [RaidHelper-WOTLK-0.1.1-RC3.zip](https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.1-RC3/RaidHelper-WOTLK-0.1.1-RC3.zip)
+
+[Release notes and SHA256 checksums](https://github.com/mortoize/RaidHelper-WOTLK/releases/tag/v0.1.1-RC3). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
+<!-- installer-download:end -->
+
 ## Install and update
 
 Download the installer ZIP from [Releases](https://github.com/mortoize/RaidHelper-WOTLK/releases). Extract its addon folders directly into `Interface/AddOns`. Keep existing WTF/SavedVariables. Close WoW completely before replacing files and restart afterward.
