@@ -1,0 +1,9 @@
+Mortoize's Raid Helper
+Project-specific Lua code and original calendar/check emblem authored for Mortoize.
+No new public license grant is introduced by this release.
+
+Dependencies (not bundled): ElvUI WotLK fork; optional GRM, InspectData,
+GearLens, Mortoize's Raid Cooldowns and Carbonite Revisited.
+The codec, SHA-256 implementation and transport are project code.
+No Blizzard FrameXML, Python test library or third-party runtime library is
+redistributed in this install-only ZIP. Historical/reference source stays outside it.

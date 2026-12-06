@@ -1,0 +1,83 @@
+{
+  "addon": "Mortoizes_RaidHelper",
+  "repository": "mortoize/RaidHelper-WOTLK",
+  "version": "0.1.1-RC3",
+  "previous_version": "0.1.1-RC2",
+  "roots": [
+    "Mortoizes_RaidHelper"
+  ],
+  "main_toc": "Mortoizes_RaidHelper/Mortoizes_RaidHelper.toc",
+  "version_field": "Version",
+  "license_payload": "Mortoizes_RaidHelper/LICENSE",
+  "asset_name": "RaidHelper-WOTLK-{version}.zip",
+  "files": {
+    "Mortoizes_RaidHelper/CalendarAdapter.lua": "Source/Mortoizes_RaidHelper/CalendarAdapter.lua",
+    "Mortoizes_RaidHelper/Config.lua": "Source/Mortoizes_RaidHelper/Config.lua",
+    "Mortoizes_RaidHelper/Core.lua": "Source/Mortoizes_RaidHelper/Core.lua",
+    "Mortoizes_RaidHelper/Events.lua": "Source/Mortoizes_RaidHelper/Events.lua",
+    "Mortoizes_RaidHelper/Help.lua": "Source/Mortoizes_RaidHelper/Help.lua",
+    "Mortoizes_RaidHelper/Identity.lua": "Source/Mortoizes_RaidHelper/Identity.lua",
+    "Mortoizes_RaidHelper/Integrations/MRC.lua": "Source/Mortoizes_RaidHelper/Integrations/MRC.lua",
+    "Mortoizes_RaidHelper/LICENSE": "LICENSE",
+    "Mortoizes_RaidHelper/Launcher.lua": "Source/Mortoizes_RaidHelper/Launcher.lua",
+    "Mortoizes_RaidHelper/Media/Emblem.tga": "Source/Mortoizes_RaidHelper/Media/Emblem.tga",
+    "Mortoizes_RaidHelper/Mortoizes_RaidHelper.toc": "Source/Mortoizes_RaidHelper/Mortoizes_RaidHelper.toc",
+    "Mortoizes_RaidHelper/NOTICE.txt": "Source/Mortoizes_RaidHelper/NOTICE.txt",
+    "Mortoizes_RaidHelper/Native/Api335.lua": "Source/Mortoizes_RaidHelper/Native/Api335.lua",
+    "Mortoizes_RaidHelper/Native/Index.lua": "Source/Mortoizes_RaidHelper/Native/Index.lua",
+    "Mortoizes_RaidHelper/Native/Operations.lua": "Source/Mortoizes_RaidHelper/Native/Operations.lua",
+    "Mortoizes_RaidHelper/Native/Recovery.lua": "Source/Mortoizes_RaidHelper/Native/Recovery.lua",
+    "Mortoizes_RaidHelper/Native/Session.lua": "Source/Mortoizes_RaidHelper/Native/Session.lua",
+    "Mortoizes_RaidHelper/Notifications.lua": "Source/Mortoizes_RaidHelper/Notifications.lua",
+    "Mortoizes_RaidHelper/Permissions.lua": "Source/Mortoizes_RaidHelper/Permissions.lua",
+    "Mortoizes_RaidHelper/Protocol/Codec.lua": "Source/Mortoizes_RaidHelper/Protocol/Codec.lua",
+    "Mortoizes_RaidHelper/Protocol/Digest.lua": "Source/Mortoizes_RaidHelper/Protocol/Digest.lua",
+    "Mortoizes_RaidHelper/Protocol/Paging.lua": "Source/Mortoizes_RaidHelper/Protocol/Paging.lua",
+    "Mortoizes_RaidHelper/Protocol/Sync.lua": "Source/Mortoizes_RaidHelper/Protocol/Sync.lua",
+    "Mortoizes_RaidHelper/Protocol/Transport.lua": "Source/Mortoizes_RaidHelper/Protocol/Transport.lua",
+    "Mortoizes_RaidHelper/Publication.lua": "Source/Mortoizes_RaidHelper/Publication.lua",
+    "Mortoizes_RaidHelper/README.md": "Source/Mortoizes_RaidHelper/README.md",
+    "Mortoizes_RaidHelper/Runtime.lua": "Source/Mortoizes_RaidHelper/Runtime.lua",
+    "Mortoizes_RaidHelper/Signups.lua": "Source/Mortoizes_RaidHelper/Signups.lua",
+    "Mortoizes_RaidHelper/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+    "Mortoizes_RaidHelper/Text.lua": "Source/Mortoizes_RaidHelper/Text.lua",
+    "Mortoizes_RaidHelper/Time.lua": "Source/Mortoizes_RaidHelper/Time.lua",
+    "Mortoizes_RaidHelper/UI/Calendar.lua": "Source/Mortoizes_RaidHelper/UI/Calendar.lua",
+    "Mortoizes_RaidHelper/UI/Conflict.lua": "Source/Mortoizes_RaidHelper/UI/Conflict.lua",
+    "Mortoizes_RaidHelper/UI/DatePicker.lua": "Source/Mortoizes_RaidHelper/UI/DatePicker.lua",
+    "Mortoizes_RaidHelper/UI/EventEditor.lua": "Source/Mortoizes_RaidHelper/UI/EventEditor.lua",
+    "Mortoizes_RaidHelper/UI/EventViews.lua": "Source/Mortoizes_RaidHelper/UI/EventViews.lua",
+    "Mortoizes_RaidHelper/UI/Publication.lua": "Source/Mortoizes_RaidHelper/UI/Publication.lua",
+    "Mortoizes_RaidHelper/UI/Recovery.lua": "Source/Mortoizes_RaidHelper/UI/Recovery.lua",
+    "Mortoizes_RaidHelper/UI/SignupEditor.lua": "Source/Mortoizes_RaidHelper/UI/SignupEditor.lua",
+    "Mortoizes_RaidHelper/UI/Widgets.lua": "Source/Mortoizes_RaidHelper/UI/Widgets.lua"
+  },
+  "tests": [
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_publication.py"
+    ],
+    [
+      "Development/run_tests.py"
+    ]
+  ],
+  "ci_dependencies": [
+    {
+      "repository": "ElvUI-WotLK/ElvUI",
+      "directory": "_ElvUI_WotLK",
+      "commit": "58ea24f7979740221389ce09685eb445723a6346"
+    }
+  ],
+  "dependency_addons": [
+    "Mortoizes_RaidCooldowns",
+    "ElvUI_GRM",
+    "ElvUI_InspectData",
+    "ElvUI_GearLens"
+  ],
+  "release_notes": "Publication packaging release: documented source, explicit installer manifest, component notices, portable regression checks and automatic prereleases. Existing gameplay behavior and saved-data ownership are preserved."
+}

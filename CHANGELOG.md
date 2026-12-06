@@ -1,0 +1,110 @@
+# Changelog
+
+## 0.1.1-RC3 — 2026-12-06
+
+Publication packaging release: documented source, explicit installer manifest, component notices, portable regression checks and automatic prereleases. Existing gameplay behavior and saved-data ownership are preserved.
+
+## 0.1.0-beta15 — 2026-12-02
+
+## 0.1.1-RC2 — 2026-12-03
+
+Native profile background and text colors; searchable HU/EN help tree with a readable parent and all thirteen chapter readers. Package: `Mortoizes_RaidHelper_v0.1.1-RC2.zip`. Validation and release proof: `_Knowledge/RC2Repairs_20261203/REPORT_HU.md` in the canonical collection. This RC2 package is not automatically deployed. Earlier dated reports below retain their original scope.
+
+- Replace raw member-summary text with attendance, class-colored offers, visible note scope and a nearby Edit action. Preserve separate delivery/native errors.
+- Clarify Calendar headings and weekday/day states; render long event details in scrollable sections.
+- Share a class-colored group grid across published comps, publication previews and the new local `/mrh preview` sample. Add role/open-place totals, leader/own-player markers and class counts.
+- Add isolated10/20/25/40-player sample choices; preserve real data and all native/network/MRC boundaries.307 Source +307 extracted tests and original ElvUI pointer checks; no deployment.
+
+## 0.1.0-beta14 — 2026-12-02
+
+- Group organizing actions and clarify the event heading; preserve ElvUI gold/blue skins and reachable, pooled controls.
+- Remove repeated month/event scans and unnecessary GRM build reads. Bound content-keyed SHA memoization; pace background callbacks and outgoing sync index builds.
+- Add optional 10-second `/mrh perf` sampling. Companion GRM 2.5.1-RC2 removes Calendar notification feedback through read-only relative offsets.
+- 292 Source +292 extracted tests,18 new,47 ecosystem groups and original ElvUI pointer checks; no deployment.
+
+## 0.1.0-beta13 — 2026-12-02
+
+- Store native Calendar bindings in MRH, with no technical footer in the event description. Preserve full 1024-byte MRH text, disclose 255-byte native excerpt.
+- Add confirmed legacy-footer cleanup and explicit reconnect after external edits; preserve event IDs/history/MRC links. Coordinator-authenticated comp sync and MRH-only edits need no fake Calendar update.
+- Preserve GRM same-month reads and support positive silent warm-cache candidates. Keep real context-change, pending/delete, permissions and privacy guards.
+- 274 Source and extracted-package tests each;47 ecosystem groups; original native ElvUI widgets. No deployment/WTF.
+
+## 0.1.0-beta12 — 2026-12-02
+
+- Default to one raid; weekly 4/8 series require an explicit choice; saved series drafts retain it.
+- Replace selection-index busy detection with visible editor / observed Open-New-Close ownership. Preserve foreign edits and reconcile uncertain creations without another Add.
+- Clarify uncertain save feedback; retain schema2/protocol2/MRC APIv1. Source and extracted-package validation: 225 tests each.
+
+## 0.1.0-beta11 — 2026-12-02
+
+- Final CalendarRepair build: initialize a cold native month safely even when the initial getter throws or returns an invalid month.
+- Preserve an unowned hidden native event selection; require explicit release before acquiring the editor.
+- Retain the intermediate beta10 archive and its offline proof. No deployment of either archive occurred.
+
+## 0.1.0-beta10 — 2026-12-02
+
+- Replace the combined native adapter with one owned API/session/operation/index/recovery engine; initialize month/defaults, handle pending/close and reject changed contexts.
+- Read a fresh list and reopen after Add/Update; compare the complete native projection. Never acknowledge only the edited buffer or blindly replay an uncertain write.
+- Keep missing events for reconciliation; require explicit delete intent and native pending evidence before deletion fences. Preserve history and MRC plans.
+- Migrate SavedVariables to schema 2 with original v1 snapshot/quarantine. Add explicit existing-event restoration and bounded diagnostics under Sync and `/mrh recovery` / `/mrh debug`.
+- Use MRH protocol 2, bracket-free MRH2 native binding, independent signup/public generations and requested immutable INDEX pages. MRC bridge API v1 remains unchanged. Update MRH peers together.
+- Separate the offline server, cache and editor models, including silent rejects, stale/optimistic cache, context loss and projection catch-up. Live Warmane validation remains separate.
+
+## 0.1.0-beta9 — 2026-12-01
+
+Reproduced beta8 false organizer denial with native Officer Note edit still true: transient rank flags changed the saved permission fingerprint, and Refresh was inaccessible. Stabilized rank identity by index/name with legacy grant validation, retained private work across temporary reads, and split MRH/coordinator/Officer Note errors. Added owned-header Refresh in Calendar/signup/editor and Sync settings; bounded full-range lookup handles moved/renamed events and refuses absence on timeout/incomplete/conflicting results. Authorized coordinator refresh closes a natively deleted MRH event and clears its uncertain journal while retaining history/plans. Recovery no longer treats an unchanged failed cancel as applied. Evidence: Development/Revision9; live retest pending.
+
+## 0.1.0-beta8 — 2026-12-01
+
+Reproduced all three beta7 client symptoms against its immutable ZIP using a persisted event and cold native cache. Decoupled signup intent/automatic transport ACK from native RSVP verification and later comp selection; local coordinator saves immediately under current event/policy/epoch checks. Failed RSVP cannot block MRC candidates. Added native list refresh before lookups, detail-open callback/index barriers, refreshed discovery and cancellation preparation after relog with visible failures and fresh write guards. Preserved pending offers on reopen, correct legacy timestamp ordering, and replay accepted signup payloads after duplicate requests. MRC runtime unchanged. Evidence: Development/Revision8; live retest pending.
+
+## 0.1.0-beta7 — 2026-12-01
+
+Simplified signup to one owned-character row with actual known GRM builds, read-only talent/presentation resolution, explicit manual offer override, conditional arrival picker and multiline note. Fixed current-status repaint, local-coordinator acknowledgment after authority refresh, Original3.3.5 RSVP constants, semantic Accepted/Confirmed handling, accepted ACK projection, saved revision updates and explicit terminal/identity/late states. Unlinked alt offers enter organizer verification. Clarified event Premade entry; actual MRC integration verifies only accepted event offers are selectable/exported. Added native raid deletion with hardware confirmation, fingerprint/permission checks, list readback, preserved local history/plans, deletion fences and peer sync; uncertain deletion never retries the native remove automatically. Evidence: Development/Revision7. No live deployment.
+
+## 0.1.0-beta6 — 2026-12-01
+
+Reproduced immutable beta5 in a hardware-gated recorder: delayed CalendarAddEvent blocked, zero created events, uncertain timeout; header drag overlaps Drafts and the modal editor has no draft shortcut. First create now runs synchronously from the click; queued/background writes, native updates and later weekly events require a real save-button action. Four-value native raid/size texture selection and CalendarCanAddEvent preflight precede the native save; both create acknowledgments start readback. Human waits have no network timeout. Added editor Drafts navigation with save/discard protection and disjoint header drag areas. Uncertain draft recovery requests a fresh Calendar list before recovery or explicit retry. Error code, stage and visible message area replace generic-only failure. Corrected SetLocked/ClearLocked behavior. Evidence: Development/Revision6.
+
+## 0.1.0-beta5 — 2026-12-01
+
+Replaced runtime checkboxes with owned ElvUI-skinned AceGUI CheckBox widgets and multiline inputs with scrolling native MultiLineEditBox controls. Description has a140px minimum height and preserves newlines. Added Calendar header Drafts (n): guild-scoped saved-draft list, reopen, scroll, confirmed local deletion, raw-field and recurrence recovery. Invalid date order and native failures now show explicit dialogs and a fixed editor status area; empty end selection starts at event start+3h. Successful native acknowledgment selects the event and updates the editing revision. Source and extracted-package regressions include the reported12:00 end before19:30 start, subsequent correction, waitlist mouse scripts/check texture, multiline text/focus and draft reload. No native-calendar bypass or schema/protocol change. Evidence: Development/Revision5.
+
+## 0.1.0-beta4 — 2026-12-01
+
+Replaced the still-inert runtime dropdown path with owned, native ElvUI-skinned AceGUI Dropdown widgets and their actual cover/pullout/item callbacks. Added a reusable server-calendar date/time popup with42days, Monday-first navigation, hour/minute selectors, explicit Apply/Cancel and optional end clearing. Moving the start preserves invite/deadline/end offsets. Reflowed the form using the active profile font size and padded section boundaries. The previous beta3 client failure is recorded; actual native widget scripts and owned-pointer routing are now exercised offline, with C rendering still separate. User-authorized UI amendment: Planning/2026-11-30/AMENDMENT_2026-12-01_HU.md.
+
+## 0.1.0-beta3 — 2026-12-01
+
+Moved the month/week empty message below the date grid and hid event tabs until an event is selected. Kept the original ElvUI mover anchor instead of replacing its centre with TOPLEFT; default editors centre on the main window and explicitly saved positions remain respected. Native dropdown text/arrow levels, profile font and selection refresh are explicit inside ScrollChildren. Added empty/small-calendar geometry, saved/default mover and actual native dropdown helper/skin tests, plus a complete permission-save -> selection -> preview -> native-create flow. Rights, SavedVariables, approved art, MRC and wire contracts are unchanged. Proof: Development/Revision3.
+
+## 0.1.0-beta2 — 2026-11-30
+
+Fixed the reported nil FontString on empty native buttons and the resulting incomplete Calendar refresh. Button text regions are explicitly created and bound before styling. WotLK AceConfig rejects dialogControl on groups: named sections now retain the native InlineGroup and use a legal description decorator with pooled border restoration. Added strict blank-button and original ElvUI registry regressions; both root defects were reproduced from the immutable beta1 ZIP. No data/protocol/MRC or approved-design change. Current proof: Development/Revision2.
+
+## 0.1.0-beta1 — 2026-11-30
+
+Implemented the accepted native Calendar / MAIN-first signup / private MRC bridge / explicit publication plan and owned ElvUI UI. Separate native/extra acknowledgments, bounded typed MRH1 transport, requested pages, SHA256 native public anchors, journal recovery, HU/EN EC/help, approved alpha-TGA launcher, own movers and input focus. Offline evidence is in Development/Implementation. No live deployment or new license grant.
+
+# Change log
+
+## 2026-11-30 — planning preparation
+
+- Named the separate calendar/signup addon Mortoize's Raid Helper, repository Mortoizes_RaidHelper.
+- Confirmed native Calendar plus addon extensions as the selected foundation.
+- Preserved 20 inherited design files, with SHA-256 provenance, without changing the original MRC or RaidCalendar planning copies.
+- Added detailed behavior, identity/permissions, data/transport, UI/minimap/help, MRC integration, validation and decision documents.
+- Prepared local GitHub structure and planning validation. No runtime addon, release ZIP, live deployment or real guild event created.
+
+## 2026-11-30 — UI review follow-up
+
+- Expanded the visible prototype to eight main screens, all eleven EC pages, thirteen HU/EN help chapters with a chapter picker, a three-way conflict view, nine error states, and grouped publication places.
+- Added an original calendar/check SVG emblem design with 32/128px PNG previews; no game TGA or addon runtime built.
+- Recorded three explicitly open product reviews: organizer permissions, free-text note visibility, and guest/late-signup policy. The earlier proposed defaults are not treated as user-confirmed decisions.
+- Copied the self-contained preview to the chat's visualization directory and opened a local browser preview for review.
+
+## 2026-11-30 — planning accepted
+
+- Recorded explicit acceptance of the screen layouts, window sizes and original minimap emblem.
+- Closed the remaining known design points; native Calendar feasibility checks remain pending.
+- Saved approved artifact hashes in ACCEPTANCE.json. No runtime implementation or live test started.
