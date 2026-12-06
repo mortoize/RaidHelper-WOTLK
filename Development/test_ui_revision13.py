@@ -77,7 +77,7 @@ class UIRevision13(unittest.TestCase):
   c=self.client();c.run(r'e.description=string.rep("Full rules. ",60);R:RepeatEvents(e,4,function(r)done=r end);advance(25);assert(#done.completed==4 and #native.events==4 and native.writes==4);for _,id in ipairs(done.completed)do assert(R.data.events[id].description==e.description and R.data.events[id].calendarDescription)end;for _,event in ipairs(native.events)do assert(#event.description<=255)end')
 
  def grm_reader(self,c):
-  source=Path('D:/WotLK/Addons/Development/ElvUI_GRM/Source/ElvUI_GRM/Modules/PersonalData.lua').read_text(encoding='utf-8-sig')
+  source=(Path(__file__).resolve().parents[2]/'ElvUI_GRM/Source/ElvUI_GRM/Modules/PersonalData.lua').read_text(encoding='utf-8-sig')
   body=re.search(r'^function P:CaptureExtra\(event\).*?^end\s*$',source,re.M|re.S)[0]
   c.run(r'CalendarFrame=CreateFrame("Frame",nil,UIParent);CalendarFrame:Hide();grmRecord={};local record=grmRecord;db=function()return {characters={test=record}}end;now=function()return clock end;P={SelfKey=function()return "test"end,Invalidate=function()end}')
   c.vm.execute(body)
