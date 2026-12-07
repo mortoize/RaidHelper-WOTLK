@@ -1,0 +1,3 @@
+# Autorisations de l'organisateur
+
+Seuls les caractères ayant la permission d'éditer une note d'agent native configurent les droits MRH. L'édition des notes publiques et la vue des notes de l'agent sont insuffisantes. Les droits appartiennent au caractère actuel, et non au plus haut alt du compte. La permission de modifier le calendrier natif est requise de façon indépendante. Un indice de classement lié/name change invalide cette fixation de classement. Les drapeaux de permission temporaire ne le font pas. Officer Note édit configure les subventions; les opérations d'événements nécessitent toujours une subvention explicite MRH.
