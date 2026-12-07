@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper — 한국어
 
-> 버전 `0.1.2-RC4` 문서 (RC 사전 출시 버전).
+> 버전 `0.1.2-RC5` 문서 (RC 사전 출시 버전).
 
 - [설치 및 업데이트](installation.md)
 - [빠른 시작](chapter-1.md)

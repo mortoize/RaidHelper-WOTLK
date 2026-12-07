@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper — Magyar
 
-> A `0.1.2-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.1.2-RC5` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Gyors kezdés](chapter-1.md)

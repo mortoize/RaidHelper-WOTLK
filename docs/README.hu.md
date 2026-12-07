@@ -1,6 +1,6 @@
 # RaidHelper-WOTLK
 
-> A `0.1.2-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.1.2-RC5` verzió dokumentációja (RC előkiadás).
 
 Native calendar and raid event coordination integrated with the Mortoize ecosystem.
 
