@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper — Magyar
 
-> A helyi `0.1.2-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.1.1-RC3`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.1.2-RC4` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Gyors kezdés](chapter-1.md)

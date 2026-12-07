@@ -1,8 +1,9 @@
+local function __m(value) local L=_G["Mortoizes_RaidHelper_DocumentationLocale"];return L and L:Source(value)or value end
 local R=MortoizesRaidHelper
 R.monthNames={enUS={"January","February","March","April","May","June","July","August","September","October","November","December"},huHU={"január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"}}
 function R:SetDateField(field,raw)
  field.mrhDateRaw=tostring(raw or "");local date=self:ParseDate(field.mrhDateRaw)
- field:SetText(date and string.format("%04d.%02d.%02d.  |  %02d:%02d",date.year,date.month,date.day,date.hour,date.minute) or self:T("Choose date and time","Dátum és idő kiválasztása"))
+ field:SetText(date and string.format(__m("%04d.%02d.%02d.  |  %02d:%02d"),date.year,date.month,date.day,date.hour,date.minute) or self:T("Choose date and time","Dátum és idő kiválasztása"))
 end
 function R:DateField(parent,x,y,width,change,optional,title)
  local field=self:Button(parent,"",x,y,width,function()end);field.mrhDate=true;field.mrhDateChange=change;field.mrhDateOptional=optional;field.mrhDateTitle=title
@@ -14,11 +15,11 @@ function R:DateField(parent,x,y,width,change,optional,title)
 end
 function R:RefreshDatePicker()
  local f=self.windows.DatePicker;if not f or not f.selected then return end
- local lang=self.profile.language=="enUS" and "enUS" or "huHU"
- f.month:SetText(string.format("%s %d",self.monthNames[lang][f.view.month],f.view.year))
+ local lang=self.DocumentationLocale and self.DocumentationLocale:Language()or(self.profile.language=="enUS"and"enUS"or"huHU")
+ f.month:SetText(string.format(__m("%s %d"),self.monthNames[lang][f.view.month],f.view.year))
  local first={year=f.view.year,month=f.view.month,day=1,hour=f.selected.hour,minute=f.selected.minute};local offset=self:Weekday(first)-1
  local today=self:ServerDate();local selected=self:Civil(f.selected)
- local weekdays=lang=="enUS" and {"Mon","Tue","Wed","Thu","Fri","Sat","Sun"} or {"H","K","Sze","Cs","P","Szo","V"}
+ local weekdays=self.weekdayNames[lang]or self.weekdayNames.enUS
  for i,label in ipairs(f.weekdays) do label:SetText(weekdays[i]) end
  for i,button in ipairs(f.days) do
   local date=self:AddMinutes(first,(i-1-offset)*1440);button.date=date;button:SetText(tostring(date and date.day or ""));self:Enable(button,date and self:ValidDate(date) and true or false)

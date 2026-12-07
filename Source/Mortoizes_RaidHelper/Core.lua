@@ -1,4 +1,4 @@
-local R={version="0.1.1-RC3",schemaVersion=2,protocolVersion=2,prefix="MRH2",windows={},jobs={},sequence=0}
+local R={version="0.1.2-RC4",schemaVersion=2,protocolVersion=2,prefix="MRH2",windows={},jobs={},sequence=0}
 MortoizesRaidHelper=R
 R.gold={215/255,181/255,109/255,1};R.blue={118/255,184/255,231/255,1}
 R.icon="Interface\\AddOns\\Mortoizes_RaidHelper\\Media\\Emblem"

@@ -15,7 +15,7 @@ class RC2Design(unittest.TestCase):
 
     def test_help_parent_and_all_chapters_have_language_search_reader(self):
         c=Client();c.run('''local R=MortoizesRaidHelper
-        for _,lang in ipairs({'huHU','enUS'})do R.profile.language=lang;R.helpLanguage=lang
+        for _,lang in ipairs({'huHU','enUS'})do assert(R.DocumentationLocale:SetSelection(lang));R.helpLanguage=lang
          local help=R:Options().args.help;assert(help.childGroups=='tree')
          local parent=help.args.content.args;assert(parent.language and parent.search and parent.reader and not parent.chapter)
          assert(#parent.reader.name()>30)

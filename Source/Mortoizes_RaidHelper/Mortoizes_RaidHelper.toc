@@ -2,12 +2,15 @@
 ## Title: Mortoize's |cffd7b56dRaid|r |cff76b8e7Helper|r
 ## Notes: Native guild Calendar, MAIN-first raid signups and explicit comp publication.
 ## Author: Mortoize
-## Version: 0.1.1-RC3
+## Version: 0.1.2-RC4
 ## Dependencies: ElvUI
 ## X-Part-Of: ElvUI
 ## OptionalDeps: ElvUI_GRM, ElvUI_InspectData, ElvUI_GearLens, Mortoizes_RaidCooldowns, ElvUI_CarboniteRevisited
 ## SavedVariables: MortoizesRaidHelperDB
-## SavedVariablesPerCharacter: MortoizesRaidHelperCharDB
+## SavedVariablesPerCharacter: MortoizesRaidHelperCharDB, MortoizeLocale_Mortoizes_RaidHelper
+MortoizeLocale.lua
+MortoizeMessages.lua
+MortoizeGuide.lua
 Core.lua
 Protocol\Codec.lua
 Protocol\Digest.lua
@@ -42,3 +45,5 @@ Launcher.lua
 Help.lua
 Config.lua
 Runtime.lua
+MortoizeCalendarLocale.lua
+MortoizeLocaleBridge.lua

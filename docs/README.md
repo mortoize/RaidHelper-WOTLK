@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper
 
-> Documentation for local development candidate `0.1.2-RC3`. The published installer remains `0.1.1-RC3`; newer language/help features described here are not yet in that download.
+> Documentation for version `0.1.2-RC4` (RC prerelease).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)

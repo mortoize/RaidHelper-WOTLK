@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper — Español (Latinoamérica)
 
-> Documentación de la versión de desarrollo local `0.1.2-RC3`. El instalador publicado sigue siendo `0.1.1-RC3`; las nuevas funciones de idioma y ayuda descritas aquí aún no están incluidas en esa descarga.
+> Documentación de la versión `0.1.2-RC4` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Inicio rápido](chapter-1.md)

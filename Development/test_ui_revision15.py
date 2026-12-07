@@ -53,6 +53,6 @@ class Revision15(unittest.TestCase):
   c=self.own();c.run('''ElvUI[1].db.general.fontSize=24;R:ProfileChanged();local f=R.windows.Calendar;local _,_,_,_,y=f.body:GetPoint();assert(-y+f.body:GetHeight()<=f.right:GetHeight());UIParent:SetSize(800,600);R:OpenCompPreview(40);local p=R.windows.CompPreview;assert(p.body:GetHeight()+82<=p:GetHeight());assert(p.body.compContent:GetHeight()>p.body.compScroll:GetHeight());p:Hide();f:SetSize(768,568);R.profile.view="month";R:RefreshCalendar();local _,_,_,_,y=f.body:GetPoint();assert(-y+f.body:GetHeight()<=f.right:GetHeight())''')
 
  def test_language_changes_update_membership_and_demo_labels(self):
-  c=self.own();c.run('''R:OpenCompPreview();R.profile.language="enUS";R:ProfileChanged();assert(R.windows.CompPreview.notice:GetText():find("SAMPLE DATA",1,true));R.windows.CompPreview:Hide();R.calendarTab="mine";R:RefreshCalendar();local v=R.windows.Calendar.body.memberView;assert(v.status.response:GetText()=="Coming" and v.note.hint:GetText():find("Every guild",1,true))''')
+  c=self.own();c.run('''R:OpenCompPreview();assert(R.DocumentationLocale:SetSelection("enUS"));R:ProfileChanged();assert(R.windows.CompPreview.notice:GetText():find("SAMPLE DATA",1,true));R.windows.CompPreview:Hide();R.calendarTab="mine";R:RefreshCalendar();local v=R.windows.Calendar.body.memberView;assert(v.status.response:GetText()=="Coming" and v.note.hint:GetText():find("Every guild",1,true))''')
 
 if __name__=='__main__':unittest.main()

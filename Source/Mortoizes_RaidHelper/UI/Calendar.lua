@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidHelper_DocumentationLocale"];return L and L:Source(value)or value end
 local R=MortoizesRaidHelper
 function R:SelectedEvent()return self.data and not self:IsEventDeleted(self.selectedID or "") and self.data.events[self.selectedID or ""] end
 function R:ResponseText(v)return ({yes=self:T("Coming","Jövök"),maybe=self:T("Maybe","Talán"),late=self:T("Late","Későn"),no=self:T("Not coming","Nem jövök")})[v] or "-" end
@@ -67,15 +68,15 @@ function R:RefreshCalendar()
  local tabsTop=small and 90 or 128;local bodyTop=tabsTop+tabHeight+10
  f.body:ClearAllPoints();f.body:SetPoint("TOPLEFT",12,-bodyTop-extra);f.body:SetSize(f.right:GetWidth()-24,math.max(12,f.right:GetHeight()-bodyTop-12-extra))
  local keys={"signups","mine","public","details","organize"};for i,key in ipairs(keys) do local b=f.tabs[key];b:ClearAllPoints();b:SetPoint("TOPLEFT",12+((i-1)%columns)*tabWidth,-tabsTop-math.floor((i-1)/columns)*tabStep);b:SetSize(tabWidth-4,tabHeight);self:Font(b:GetFontString(),tabFont);self:ActiveButton(b,key==activeTab);if not e or key=="organize" and not self:CanOrganize(e) then b:Hide() else b:Show() end end
- local date=self.calendarDate or self:ServerDate();local months=self.profile.language=="enUS" and {"January","February","March","April","May","June","July","August","September","October","November","December"} or {"január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"}
- f.count:SetText(date and string.format("%d. %s | %d %s",date.year,months[date.month],#list,self:T("events","esemény")) or "");f.count:SetHeight(20)
+ local date=self.calendarDate or self:ServerDate();local lang=self.DocumentationLocale and self.DocumentationLocale:Language()or(self.profile.language=="enUS"and"enUS"or"huHU");local months=self.monthNames[lang]
+ f.count:SetText(date and string.format(__m("%d. %s | %d %s"),date.year,months[date.month],#list,self:T("events","esemény")) or "");f.count:SetHeight(20)
  local isCalendar=self.profile.view~="list";local startY=54
  if isCalendar and date then
   local first={year=date.year,month=date.month,day=1,hour=0,minute=0};local firstDay=self:Weekday(first)
   if self.profile.view=="week" then first=self:AddMinutes(date,-(self:Weekday(date)-1)*1440);first.hour=0;first.minute=0;firstDay=1 end
   local cells=self.profile.view=="week" and 7 or 42
   local gridTop=small and 66 or 76;local step=small and 18 or 26;
-  local weekdays=self.profile.language=="enUS" and {"Mo","Tu","We","Th","Fr","Sa","Su"} or {"H","K","Sze","Cs","P","Szo","V"}
+  local weekdays=self.weekdayNames[lang]or self.weekdayNames.enUS
   for i,label in ipairs(f.weekdays) do label:ClearAllPoints();label:SetPoint("TOPLEFT",10+(i-1)*(f.left:GetWidth()-20)/7,small and -50 or -56);label:SetWidth((f.left:GetWidth()-20)/7-2);label:SetHeight(14);label:SetText(weekdays[i]);label:Show() end
   local today=self:ServerDate();local todayDay=today and math.floor(self:Civil(today)/1440);local selectedDay=self.dayFilter and math.floor(self.dayFilter/1440) or e and math.floor(self:Civil(e.start)/1440)
  local cellWidth=(f.left:GetWidth()-20)/7
@@ -105,7 +106,7 @@ function R:RefreshCalendar()
  f.summary:SetText(e.instance.." "..e.capacity.." / "..e.difficulty.."  |  "..self:T("Signups: ","Jelentkezés: ")..(e.signupState=="open" and self:T("Open","Nyitva") or self:T("Closed","Zárva")))
  local metadata={{self:T("Start - server time","Kezdés - szerveridő"),start},{self:T("Invite / signup deadline","Invite / jelentkezési határidő"),clock(e.invite).." / "..clock(e.deadline)},{self:T("Coordinator","Szervező"),e.coordinator}}
  for i,item in ipairs(metadata) do f.headerMeta[i].label:SetText(item[1]);f.headerMeta[i].value:SetText(item[2]) end
- if small then f.summary:SetText(e.instance.." "..e.capacity.." / "..e.difficulty.."  |  "..start.."\nInvite "..clock(e.invite).." / "..self:T("Deadline ","Határidő ")..clock(e.deadline).."  |  "..e.coordinator) end
+ if small then f.summary:SetText(e.instance.." "..e.capacity.." / "..e.difficulty.."  |  "..start..__m("\nInvite ")..clock(e.invite).." / "..self:T("Deadline ","Határidő ")..clock(e.deadline).."  |  "..e.coordinator) end
  local a=self.db.authority[e.id];f.sync:SetText(a and a.nativeChanged and self:T("Calendar changed","Naptár változott") or self:Combat() and self:T("Refresh after combat","Frissítés harc után") or a and a.verified and self:Now()-a.checked<60 and self:T("Up to date","Naprakész") or self:T("Last known","Utolsó ismert"))
  local tab=self.calendarTab or "signups";if tab=="organize" and not self:CanOrganize(e) then tab="signups" end
  if tab=="signups" then self:RenderSignupTable(f,e)
@@ -125,7 +126,7 @@ function R:RenderSignupTable(f,e)
   local main=self:Member(s.mainName);data[#data+1]={signup=s,cells={status,(self.expanded and self.expanded[s.playerKey] and "- " or "+ ")..self:ColorName(s.mainName,main and main.class),#s.offers..self:T(" offers"," ajánlat"),"",""}}
   if self.expanded and self.expanded[s.playerKey] then for _,o in ipairs(s.offers) do local obs=o.observation or {};data[#data+1]={signup=s,offer=o,cells={"","",self:ColorName(o.characterName,o.class).." / "..o.spec.." ("..o.role..")",tostring(obs.gs or "?"),tostring(obs.gls or "?")}} end end
  end
- f.footer:SetText(string.format("%d %s / %d %s / %d %s",counts.players,self:T("players","játékos"),counts.characters,self:T("characters","karakter"),counts.offers,self:T("offers","ajánlat")))
+ f.footer:SetText(string.format(__m("%d %s / %d %s / %d %s"),counts.players,self:T("players","játékos"),counts.characters,self:T("characters","karakter"),counts.offers,self:T("offers","ajánlat")))
  local visible=math.min(12,math.max(0,math.floor((f.body:GetHeight()-36)/self.profile.rowHeight)));self.calendarRowOffset=math.min(self.calendarRowOffset or 0,math.max(0,#data-visible))
  for i=1,visible do local entry=data[i+self.calendarRowOffset];local row=f.body.rows[i]
   if not row then row=CreateFrame("Button",nil,f.body);row.labels={};for column=1,5 do row.labels[column]=self:Label(row,"",0,4,100,12) end;row.highlight=row:CreateTexture(nil,"BACKGROUND");row.highlight:SetAllPoints();row.highlight:SetTexture(self.blue[1],self.blue[2],self.blue[3],.12);row.highlight:Hide();row:SetScript("OnEnter",function()row.highlight:Show()end);row:SetScript("OnLeave",function()row.highlight:Hide()end);f.body.rows[i]=row end

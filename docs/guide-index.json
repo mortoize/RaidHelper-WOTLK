@@ -1,0 +1,62 @@
+{
+  "addon": "Mortoizes_RaidHelper",
+  "locales": [
+    "enUS",
+    "huHU",
+    "deDE",
+    "frFR",
+    "esES",
+    "esMX",
+    "ruRU",
+    "koKR",
+    "zhCN",
+    "zhTW"
+  ],
+  "chapters": [
+    {
+      "id": "installation"
+    },
+    {
+      "id": "chapter-1"
+    },
+    {
+      "id": "chapter-2"
+    },
+    {
+      "id": "chapter-3"
+    },
+    {
+      "id": "chapter-4"
+    },
+    {
+      "id": "chapter-5"
+    },
+    {
+      "id": "chapter-6"
+    },
+    {
+      "id": "chapter-7"
+    },
+    {
+      "id": "chapter-8"
+    },
+    {
+      "id": "chapter-9"
+    },
+    {
+      "id": "chapter-10"
+    },
+    {
+      "id": "chapter-11"
+    },
+    {
+      "id": "chapter-12"
+    },
+    {
+      "id": "chapter-13"
+    },
+    {
+      "id": "localization"
+    }
+  ]
+}

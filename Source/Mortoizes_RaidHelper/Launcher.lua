@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidHelper_DocumentationLocale"];return L and L:Source(value)or value end
 local R=MortoizesRaidHelper
 function R:RunAction(action)
  if action=="calendar" then self:OpenCalendar(true) elseif action=="settings" then self:OpenSettings() elseif action=="signup" then
@@ -13,7 +14,7 @@ function R:LauncherClick(button,mouse)
  if key then self:RunAction(self.profile.bindings[key]) end
 end
 function R:LauncherTooltip(t)
- t:SetText("Mortoize's Raid Helper | "..self.version,unpack(self.gold))
+ t:SetText(__m("Mortoize's Raid Helper | ")..self.version,unpack(self.gold))
  local names={calendar=self:T("Calendar","Naptár"),settings=self:T("Settings","Beállítások"),signup=self:T("My signup","Saját jelentkezésem"),new=self:T("New event","Új esemény"),sync=self:T("Sync","Szinkron"),help=self:T("Help","Súgó"),none="-"}
  for _,pair in ipairs({{"left","Left click","Bal kattintás"},{"right","Right click","Jobb kattintás"},{"shift","Shift + left","Shift + bal"},{"alt","Alt + left","Alt + bal"},{"middle","Middle click","Középső gomb"}}) do t:AddLine(self:T(pair[2],pair[3])..": "..tostring(names[self.profile.bindings[pair[1]]]),.85,.87,.9) end
  for _,e in ipairs(self:EventList()) do local own,s=self:OwnEvent(e);if own and self:Civil(e.start)>(self:ServerNow() or 0) then t:AddLine(e.title.." | "..self:DateText(e.start),unpack(self.blue));t:AddLine(s and self:ResponseText(s.response) or self:T("Published comp","Kihirdetett comp"));break end end
