@@ -170,3 +170,11 @@ Implemented the accepted native Calendar / MAIN-first signup / private MRC bridg
 - Recorded explicit acceptance of the screen layouts, window sizes and original minimap emblem.
 - Closed the remaining known design points; native Calendar feasibility checks remain pending.
 - Saved approved artifact hashes in ACCEPTANCE.json. No runtime implementation or live test started.
+
+## Additional release context moved from the README
+
+## Local 0.1.2-RC10 guild-context performance (unpublished)
+
+Unchanged guild/realm/faction metadata notifications queue the existing roster worker. Fresh readers and permissions flush dirty data before use. Real scope changes keep immediate native/draft/job cleanup. Intermediate same-scope UI notifications are coalesced. The previously rejected RC9 missing-row guard is absent. Native acceptance remains separate.
+
+> Local unpublished candidate **0.1.2-RC8**: guild roster bursts coalesce; permission decisions still read fresh roster/rank data. Published download links below remain the last public release.
