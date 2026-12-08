@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: Mortoizes_RaidHelper - Documentation
+## Version: 0.1.2-RC10
+## Dependencies: Mortoizes_RaidHelper
+## LoadOnDemand: 1
+GuideData.lua

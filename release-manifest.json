@@ -1,10 +1,11 @@
 {
   "addon": "Mortoizes_RaidHelper",
   "repository": "mortoize/RaidHelper-WOTLK",
-  "version": "0.1.2-RC5",
-  "previous_version": "0.1.2-RC4",
+  "version": "0.1.2-RC10",
+  "previous_version": "0.1.2-RC8",
   "roots": [
-    "Mortoizes_RaidHelper"
+    "Mortoizes_RaidHelper",
+    "Mortoizes_RaidHelper_Documentation"
   ],
   "main_toc": "Mortoizes_RaidHelper/Mortoizes_RaidHelper.toc",
   "version_field": "Version",
@@ -230,7 +231,9 @@
     "Mortoizes_RaidHelper/docs/zhTW/chapter-8.md": "docs/zhTW/chapter-8.md",
     "Mortoizes_RaidHelper/docs/zhTW/chapter-9.md": "docs/zhTW/chapter-9.md",
     "Mortoizes_RaidHelper/docs/zhTW/installation.md": "docs/zhTW/installation.md",
-    "Mortoizes_RaidHelper/docs/zhTW/localization.md": "docs/zhTW/localization.md"
+    "Mortoizes_RaidHelper/docs/zhTW/localization.md": "docs/zhTW/localization.md",
+    "Mortoizes_RaidHelper_Documentation/GuideData.lua": "Source/Mortoizes_RaidHelper_Documentation/GuideData.lua",
+    "Mortoizes_RaidHelper_Documentation/Mortoizes_RaidHelper_Documentation.toc": "Source/Mortoizes_RaidHelper_Documentation/Mortoizes_RaidHelper_Documentation.toc"
   },
   "tests": [
     [
@@ -275,6 +278,21 @@
       "Development",
       "-p",
       "test_display_labels.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lazy_documentation.py"
+    ],
+    [
+      "Development/test_roster_coalescing.py"
+    ],
+    [
+      "Development/test_player_guild_context.py"
     ]
   ],
   "ci_dependencies": [
@@ -310,6 +328,6 @@
     "ElvUI_InspectData",
     "ElvUI_GearLens"
   ],
-  "release_notes": "README and visual identity RC for original WoW 3.3.5a.\n\n- Product-specific gold/blue logo and wordmark, with light/dark artwork and local PNG/SVG assets.\n- Centered README header with live CI, prerelease version, client, language, issue and support badges.\n- Short features and quick start, direct installer links, ten-language manual navigation and collapsible folder/developer details.\n- Existing original screenshots, accepted emblems and upstream credits are retained. The complete logo assets accompany the installable documentation.\n\nThis is an RC prerelease. This revision changes documentation, artwork and release-version metadata; gameplay behavior, saved-data schemas and integration ownership are unchanged. Existing localization and searchable EC help are retained. No additional native-client acceptance or live installation is claimed.\n",
+  "release_notes": "Local unchanged-scope PLAYER_GUILD_UPDATE metadata bursts use existing coalesced roster worker. Dirty permission/read barriers remain; real guild/realm/faction transitions retain immediate cleanup. No RC9 nil guard. Unpublished; native acceptance pending.",
   "previous_local_candidate": "0.1.2-RC2"
 }

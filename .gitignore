@@ -289,3 +289,17 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Source/
+!/Source/Mortoizes_RaidHelper_Documentation/
+!/Source/Mortoizes_RaidHelper_Documentation/GuideData.lua
+!/Source/Mortoizes_RaidHelper_Documentation/Mortoizes_RaidHelper_Documentation.toc
+
+!/Development/test_roster_coalescing.py
+
+# Portable unchanged-scope metadata regression.
+!/Development/test_player_guild_context.py

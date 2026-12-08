@@ -1,4 +1,4 @@
-local R={version="0.1.2-RC5",schemaVersion=2,protocolVersion=2,prefix="MRH2",windows={},jobs={},sequence=0}
+local R={version="0.1.2-RC10",schemaVersion=2,protocolVersion=2,prefix="MRH2",windows={},jobs={},sequence=0}
 MortoizesRaidHelper=R
 R.gold={215/255,181/255,109/255,1};R.blue={118/255,184/255,231/255,1}
 R.icon="Interface\\AddOns\\Mortoizes_RaidHelper\\Media\\Emblem"
@@ -131,6 +131,7 @@ function R:RefreshScope()
   g.policy.revision=g.policy.revision or 0;g.policy.ranks=g.policy.ranks or {};g.policy.characters=g.policy.characters or {};self.data=g
   self.db.ownOutbox[self.scope]=self.db.ownOutbox[self.scope] or {};self.outbox=self.db.ownOutbox[self.scope]
  else self.data=nil;self.outbox=nil end
+ self.rosterRefreshToken=nil;self.jobs.guildRosterRefresh=nil
  if self.RefreshRoster then self:RefreshRoster() end
 end
 function R:NextID(kind)

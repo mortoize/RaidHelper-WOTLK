@@ -1,7 +1,7 @@
 local R=MortoizesRaidHelper
 local function truth(v)return v==true or v==1 end
 function R:NameKey(s)return tostring(s or ""):lower():gsub("%-"..tostring(self.realm):lower().."$","")end
-function R:RefreshRoster()
+local function readRoster(self)
  self.roster={};if not self.scope then return end
  for i=1,(GetNumGuildMembers and GetNumGuildMembers(true) or 0) do
   local name,rank,rankIndex,level,_,_,_,_,online,_,class=GetGuildRosterInfo(i)
@@ -26,7 +26,33 @@ function R:RefreshRoster()
  self.rosterAt=self:Now()
  -- Temporary roster/permission reads must not delete an organizer's saved work.
 end
+function R:RefreshRoster()
+ if self.rosterReading then return end
+ self.rosterReading=true;self.rosterDirty=true
+ local epoch=self.rosterEpoch or 0
+ local ok,err=pcall(readRoster,self);self.rosterReading=nil
+ if not ok then error(err,0) end
+ self.rosterDirty=(self.rosterEpoch or 0)~=epoch or nil
+end
+function R:EnsureRoster()
+ if self.rosterReading then return false end
+ if self.rosterDirty then self:RefreshRoster() end
+ return not self.rosterDirty
+end
+function R:QueueRosterRefresh()
+ self.rosterEpoch=(self.rosterEpoch or 0)+1;self.rosterDirty=true
+ if self.rosterRefreshToken then return end
+ local token={scope=self.scope};self.rosterRefreshToken=token
+ -- One existing scheduler job per burst, with the original first deadline.
+ self:Later("guildRosterRefresh",0,function()
+  if R.rosterRefreshToken~=token then return end
+  R.rosterRefreshToken=nil
+  if R.scope~=token.scope or not R.db or R.blocked then return end
+  R:EnsureRoster();R:Changed()
+ end)
+end
 function R:PolicyRanksCurrent(p)
+ if not self:EnsureRoster() then return false end
  if type(p)~="table" then return false end
  local function valid(grant)
   if grant~=nil and type(grant)~="table" or grant and grant.ranks~=nil and type(grant.ranks)~="table" then return false end
@@ -37,7 +63,10 @@ function R:PolicyRanksCurrent(p)
  for _,role in ipairs({"announce","organize","publish"}) do if p.roles and not valid(p.roles[role]) then return false end end
  return true
 end
-function R:Member(name)return self.roster and self.roster[self:NameKey(name)] end
+function R:Member(name)
+ if not self:EnsureRoster() then return nil end
+ return self.roster and self.roster[self:NameKey(name)]
+end
 function R:Admin(name)
  if not self.scope then return false end
  if self:NameKey(name or self.name)==self:NameKey(self.name) then return CanEditOfficerNote and truth(CanEditOfficerNote()) or false end
@@ -91,6 +120,7 @@ function R:SignupCoordinator(e,sender)
 end
 function R:SetPolicy(ranks,characters,base,roles)
  if not self:Admin() then return self:Result(false,"OFFICER_NOTE_EDIT_REQUIRED") end
+ if not self:EnsureRoster() then return self:Result(false,"STALE_RANK") end
  if not self.rankFingerprint or base~=self.data.policy.revision then return self:Result(false,"CONFLICT") end
  local previous=self:Copy(self.data.policy.parents or {});previous[#previous+1]=self:Digest(self.data.policy);while #previous>32 do table.remove(previous,1) end
  local p={revision=self:Revision(base),ranks={},characters={},rankFingerprint=self.rankFingerprint,parents=previous}

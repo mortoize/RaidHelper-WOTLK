@@ -1,3 +1,9 @@
+## Local 0.1.2-RC10 guild-context performance (unpublished)
+
+Unchanged guild/realm/faction metadata notifications queue the existing roster worker. Fresh readers and permissions flush dirty data before use. Real scope changes keep immediate native/draft/job cleanup. Intermediate same-scope UI notifications are coalesced. The previously rejected RC9 missing-row guard is absent. Native acceptance remains separate.
+
+> Local unpublished candidate **0.1.2-RC8**: guild roster bursts coalesce; permission decisions still read fresh roster/rank data. Published download links below remain the last public release.
+
 <div align="center">
 
 # Mortoize's Raid Helper
@@ -85,3 +91,7 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### Local performance RC 0.1.2-RC6
+
+This local candidate is not published to GitHub. Install every folder from the installer ZIP, including the optional `Mortoizes_RaidHelper_Documentation` folder. Help content loads on first reading; chapter names remain available in the ElvUI tree. All ten languages and saved choices are preserved. Keep existing WTF/SavedVariables. A full client restart discovers the added data folders. Offline checks do not replace native client acceptance.

@@ -19,6 +19,7 @@ function R:OpenConflict(item)
  f.item=item;f.columns[1]:SetText(self:SignupSummary(item.base));f.columns[2]:SetText(self:SignupSummary(item.accepted));f.columns[3]:SetText(self:SignupSummary(item.request));self:Modal(f)
 end
 function R:GuildChoices()
+ if not self:EnsureRoster() then return {} end
  local choices={};for _,m in pairs(self.roster or {}) do choices[#choices+1]={value=m.name,text=m.name} end;table.sort(choices,function(a,b)return a.value<b.value end);return choices
 end
 function R:OpenPending(e)
@@ -62,7 +63,7 @@ function R:OpenCoordination(e)
   f=self:Window("Coordination",self:T("Coordination and MRC handover","Koordináció és MRC-átadás"),700,520)
   local section=self:Section(f,self:T("Explicit actions","Külön indított műveletek"),12,42,676,370)
   self:Label(section,self:T("Target organizer","Cél szervező"),12,30,500)
-  f.targetChoice=self:Dropdown(section,12,54,620,function()local out={};for _,m in pairs(R.roster) do if R:CanOrganize(f.event,m.name) then out[#out+1]={value=m.name} end end;return out end,function()return f.target end,function(v)f.target=v end)
+  f.targetChoice=self:Dropdown(section,12,54,620,function()if not R:EnsureRoster() then return {} end;local out={};for _,m in pairs(R.roster) do if R:CanOrganize(f.event,m.name) then out[#out+1]={value=m.name} end end;return out end,function()return f.target end,function(v)f.target=v end)
   local actions={
    {"Transfer coordinator","Koordinátor átadása",function()if f.target then R:Guard(f.target,R:T("Transfer native authority to this character?","Átadod a natív koordinációt ennek a karakternek?"),{{text=R:T("Transfer","Átadás"),run=function()local r=R:TransferCoordinator(f.event,f.target);f.footer:SetText(r.userMessage)end},{text=R:T("Back","Vissza"),run=function()end}})end end},
    {"Share saved private draft","Mentett privát vázlat átadása",function()local plans=R:SavedPlans(f.event);if plans.ok and plans.data[1] and f.target then local p=plans.data[1];local r=R:ShareDraft(f.event,p.id,p.revision,f.target);f.footer:SetText(r.userMessage) end end},

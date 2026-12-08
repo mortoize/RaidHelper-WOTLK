@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["Mortoizes_RaidHelper_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ACCEPTED_A00FB0C5"]="Accepted",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="Accepted data changed. Compare and reapply your changes.",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="Accept shared draft proposal",
@@ -464,8 +469,8 @@ L.catalogs["enUS"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="Your note is visible to EVERY guild member. Choose known own characters; there is no self-name entry. GS and GLS remain separate observations.",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="Your offers are available for raid composition.",
  ["YOU_08B04193"]="You",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ACCEPTED_A00FB0C5"]="Elfogadott",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="Az elfogadott adat változott. Összehasonlítás után alkalmazd újra a módosítást.",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="Közös vázlatjavaslat elfogadása",
@@ -929,8 +934,8 @@ L.catalogs["huHU"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="A megjegyzésedet a guild MINDEN tagja látja. Ismert saját karakterből válassz; nincs saját névbeírás. A GS és GLS külön megfigyelés marad.",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="Felajánlásaidból állítható össze a raid.",
  ["YOU_08B04193"]="Te",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ACCEPTED_A00FB0C5"]="Akzeptiert",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="Akzeptierte Daten geändert. Vergleichen und wenden Sie Ihre Änderungen erneut an.",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="Gemeinsamer Vorschlagsentwurf annehmen",
@@ -1394,8 +1399,8 @@ L.catalogs["deDE"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="Ihre Notiz ist für JEDES Gildenmitglied sichtbar. Wählen Sie bekannte eigene Charaktere; es gibt keinen Selbstnameneintrag. GS und GLS bleiben getrennte Beobachtungen.",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="Ihre Angebote sind für die Raid-Komposition verfügbar.",
  ["YOU_08B04193"]="Sie",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ACCEPTED_A00FB0C5"]="Acceptée",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="Données acceptées modifiées.  Comparez et réappliquez vos modifications.",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="Accepter un projet de proposition partagé",
@@ -1859,8 +1864,8 @@ L.catalogs["frFR"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="Votre note est visible pour chaque membre de la guilde.  Choisissez des caractères connus; il n'y a pas d'entrée de nom propre. GS et GLS restent des observations distinctes.",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="Vos offres sont disponibles pour la composition de raid.",
  ["YOU_08B04193"]="Toi",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ACCEPTED_A00FB0C5"]="Aceptado",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="Los datos aceptados cambiaron. Compare y vuelva a aplicar sus cambios.",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="Aceptar el proyecto de propuesta compartido",
@@ -2324,8 +2329,8 @@ L.catalogs["esES"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="Su nota es visible para TODO el miembro del gremio. Elija personajes propios conocidos; no hay entrada de nombre propio. GS y GLS siguen siendo observaciones separadas.",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="Sus ofertas están disponibles para la composición de la redada.",
  ["YOU_08B04193"]="Tú.",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ACCEPTED_A00FB0C5"]="Aceptado",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="Los datos aceptados cambiaron. Compare y vuelva a aplicar sus cambios.",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="Aceptar el proyecto de propuesta compartido",
@@ -2789,8 +2794,8 @@ L.catalogs["esMX"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="Su nota es visible para TODO el miembro del gremio. Elija personajes propios conocidos; no hay entrada de nombre propio. GS y GLS siguen siendo observaciones separadas.",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="Sus ofertas están disponibles para la composición de la redada.",
  ["YOU_08B04193"]="Tú.",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ACCEPTED_A00FB0C5"]="принятый",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="Принятые данные изменились. Сравните и повторите свои изменения.",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="Принять общий проект предложения",
@@ -3254,8 +3259,8 @@ L.catalogs["ruRU"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="Ваша записка видна каждому члену гильдии. Выберите известных собственных персонажей; нет записи самоназвания. GS и GLS остаются отдельными наблюдениями.",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="Ваши предложения доступны для состава рейда.",
  ["YOU_08B04193"]="Ты",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ACCEPTED_A00FB0C5"]="이름 *",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="허용된 자료는 바뀝니다. 비교하고 당신의 변화를 reapply.",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="공유된 초안 제안",
@@ -3719,8 +3724,8 @@ L.catalogs["koKR"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="귀하의 메모는 EVERY guild 회원으로 볼 수 있습니다. 알려진 문자를 선택; 자기 이름 항목이 없습니다. GS 및 GLS는 별도의 관측을 유지합니다.",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="당신의 제안은 raid 구성을 위해 유효합니다.",
  ["YOU_08B04193"]="뚱 베어",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ACCEPTED_A00FB0C5"]="已接受,现予接受。",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="接受数据已改变。 比较和重新应用您的更改。",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="接受共同的提案草案",
@@ -4184,8 +4189,8 @@ L.catalogs["zhCN"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="您的笔记可见于 EveryY 盾成员。 选择已知的自己字符; 没有自名条目 。 GS 和 GLS 仍为单独意见。",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="你的提议可以用来进行突击检查",
  ["YOU_08B04193"]="你个",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ACCEPTED_A00FB0C5"]="已接受,現予接受。",
  ["ACCEPTED_DATA_CHANGED_COMPARE_AND_REAPPLY_YOUR_CHANG_DE4A0851"]="接受資料已改變。 比較和重新應用您的更改。",
  ["ACCEPT_SHARED_DRAFT_PROPOSAL_1BA55768"]="接受共同的提案草案",
@@ -4649,7 +4654,7 @@ L.catalogs["zhTW"]={
  ["YOUR_NOTE_IS_VISIBLE_TO_EVERY_GUILD_MEMBER_CHOOSE_KN_B0149C0D"]="您的筆記可見於 EveryY 盾成員。 選擇已知的自己字元; 沒有自名條目 。 GS 和 GLS 仍為單獨意見。",
  ["YOUR_OFFERS_ARE_AVAILABLE_FOR_RAID_COMPOSITION_8FF6D0FD"]="你的提議可以用來進行突擊檢查",
  ["YOU_08B04193"]="你個",
-}
+} end
 L.englishIndex={
  ["\nInvite "]="INVITE_F0AFEE07",
  [" known own characters"]="KNOWN_OWN_CHARACTERS_DB2221D1",

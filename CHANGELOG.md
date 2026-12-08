@@ -1,3 +1,24 @@
+# 0.1.2-RC10 — 2026-12-08, local only
+
+Unchanged guild/realm/faction metadata notifications queue the existing roster worker. Fresh readers and permissions flush dirty data before use. Real scope changes keep immediate native/draft/job cleanup. Intermediate same-scope UI notifications are coalesced. The previously rejected RC9 missing-row guard is absent. Native acceptance remains separate.
+
+## 0.1.2-RC8 (local, unpublished)
+
+- Preserve the new guild roster job if a notification arrives during the scope refresh and old jobs are then cancelled. Old scope tokens are still rejected.
+- Includes the RC7 burst coalescing and fresh permission/UI reads.
+
+## 0.1.2-RC7 (local, unpublished)
+
+- Coalesce guild roster update bursts into one scheduled refresh without extending its first deadline.
+- Refresh dirty membership/ranks before permission decisions and direct roster UI reads. Preserve rank editor state; retain changes during reads and discard old scope jobs. Failed reads stay invalid and can recover.
+- No persistence/protocol or operation-grant changes. Native startup/FPS acceptance requires the next controlled capture.
+
+## 0.1.2-RC6 - 2026-12-07 (local, unpublished)
+
+
+
+Cold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.
+
 ## 0.1.2-RC3 — local locale display fix
 
 ## 0.1.2-RC5 — 2026-12-07

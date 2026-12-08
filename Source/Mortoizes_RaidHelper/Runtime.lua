@@ -19,12 +19,16 @@ f:RegisterEvent("PLAYER_LOGIN")
 f:SetScript("OnEvent",function(_,event,...)
  if event=="PLAYER_LOGIN" then initialized();return end;if not R.db or R.blocked then return end
  if event=="CHAT_MSG_ADDON" then R:ReceivePacket(...)
- elseif event=="GUILD_ROSTER_UPDATE" then R:RefreshRoster();R:Changed()
+ elseif event=="GUILD_ROSTER_UPDATE" then R:QueueRosterRefresh()
  elseif event=="PLAYER_GUILD_UPDATE" then
   local scope=R.scope;local nativeGuild=GetGuildInfo("player")
+  local realm=GetRealmName and GetRealmName() or "";local faction=UnitFactionGroup and UnitFactionGroup("player") or ""
+  local nativeScope=nativeGuild and realm..":"..faction..":"..nativeGuild or nil
+  -- Metadata notifications for an unchanged scope share the existing fresh-reader job.
+  if nativeGuild==R.guild and nativeScope==scope then R:QueueRosterRefresh();return end
   if nativeGuild~=R.guild and R.nativeActive then R:NativeFinish(false,"EVENT_SCOPE") end
   if nativeGuild~=R.guild then for _,window in pairs(R.windows) do if window.dirty and window.saveLocal then window.saveLocal() end;window.dirty=nil;window:Hide() end end
-  R:RefreshScope();if scope~=R.scope then R.nativeQueue={};R.sendQueue={};R.assemblies={};R.nativeActive=nil;R.signupPages={};R.logicalImports={};R.logicalExports={};R.indexBuilds={};for key in pairs(R.jobs) do if key~="settings" and key~="performanceSample" then R.jobs[key]=nil end end;R:RequestSync() end;R:Changed()
+  R:RefreshScope();if scope~=R.scope then R.nativeQueue={};R.sendQueue={};R.assemblies={};R.nativeActive=nil;R.signupPages={};R.logicalImports={};R.logicalExports={};R.indexBuilds={};for key in pairs(R.jobs) do if key~="settings" and key~="performanceSample" and key~="guildRosterRefresh" then R.jobs[key]=nil end end;R:RequestSync() end;R:Changed()
  elseif event=="PLAYER_REGEN_ENABLED" then R:Later("transport",.5+math.random(),function()R:TransportTick();R:NativePump()end);R:ScheduleReminders()
  elseif event=="ADDON_LOADED" then R:MRCBridge();R:UpdateLauncher()
  elseif event=="PLAYER_LOGOUT" then R:PruneCache()
