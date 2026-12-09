@@ -7,6 +7,7 @@
 插件文件夹:
 
 - `Mortoizes_RaidHelper`
+- `Mortoizes_RaidHelper_Documentation`
 
 在更新前关闭客户端后备份SavedVariables.  主存储变量:莫托izesRaidHelperDB,莫托izesRaidHelperCharDB. 保存模块文件夹和旧设置; 不要覆盖其它文件的 WTF 。
 

@@ -19,6 +19,7 @@ function R:Button(parent,text,x,y,width,fn)
  -- Empty text on an untemplated 3.3.5 Button need not create a FontString.
  local label=b:GetFontString()
  if not label then label=b:CreateFontString(nil,"OVERLAY");label:SetPoint("LEFT",b,"LEFT",4,0);label:SetPoint("RIGHT",b,"RIGHT",-4,0);label:SetJustifyH("CENTER");b:SetFontString(label) end
+ local L=_G["Mortoizes_RaidHelper_DocumentationLocale"];if L then L:FitButton(b,label)end
  b:SetText(text or "");self:Style(b,true);self:Font(label);b.mrhIdleBorder={b:GetBackdropBorderColor()};b:SetScript("OnClick",function(...)return R:UserAction(fn,...)end);self.localizedFrames=self.localizedFrames or {};if self.translations and self.translations[text] then self.localizedFrames[b]=text end;return b
 end
 function R:HeaderButton(f,text,x,width,fn)

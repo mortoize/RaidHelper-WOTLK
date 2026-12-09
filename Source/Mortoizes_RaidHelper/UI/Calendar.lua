@@ -15,7 +15,7 @@ function R:OpenCalendar(toggle)
  local f=self.windows.Calendar
  if f and toggle and f:IsShown() then self:RequestClose(f);return end
  if not f then
-  f=self:Window("Calendar","Mortoize's Raid Helper",1040,680,"MRH_CalendarMover")
+  f=self:Window("Calendar","|cff76b8e7Mortoize's|r |cffd7b56dRaid Helper|r",1040,680,"MRH_CalendarMover")
   self:HeaderButton(f,self:T("Settings","Beállítások"),f:GetWidth()-146,104,function()R:OpenSettings()end)
   f.drafts=self:HeaderButton(f,self:T("Drafts","Vázlatok"),f:GetWidth()-270,116,function()R:OpenEventDrafts()end)
   f.refresh=self:HeaderButton(f,self:T("Refresh","Frissítés"),f:GetWidth()-402,120,function()R:RefreshCurrentCalendar()end)

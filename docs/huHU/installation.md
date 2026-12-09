@@ -7,6 +7,7 @@ Zárd be teljesen a WoW-ot. Az alábbi összes mappát közvetlenül az `Interfa
 Addonmappák:
 
 - `Mortoizes_RaidHelper`
+- `Mortoizes_RaidHelper_Documentation`
 
 Frissítés előtt bezárt kliens mellett mentsd a SavedVariables-fájlokat. A fő mentett változók: MortoizesRaidHelperDB, MortoizesRaidHelperCharDB. A modulmappák és beállítások megőrzendők; más játékos WTF-fájljaival ne írd felül őket.
 

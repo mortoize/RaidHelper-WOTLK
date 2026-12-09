@@ -1,4 +1,18 @@
+## 0.1.3 - 2026-12-09
+
+Stable release of the latest maintained 0.1.2-RC12 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
+
 # 0.1.2-RC10 — 2026-12-08, local only
+
+## 0.1.2-RC12 (local candidate)
+
+Unified product display colors in configuration, runtime headings and addon labels; preserve original names, locales and profile fonts.
+
+Validation: portable Lua 5.1 and product CI; native-client rendering remains separate.
+
+## 0.1.2-RC11 — 2026-12-09 (local RC)
+
+Hungarian terminology and help corrections; preserve English WoW terms and multilingual aliases. Bound addon-owned button captions without changing the profile font. Existing gameplay/data/protocol contracts remain unchanged. Offline checks and native-client acceptance are separate.
 
 Unchanged guild/realm/faction metadata notifications queue the existing roster worker. Fresh readers and permissions flush dirty data before use. Real scope changes keep immediate native/draft/job cleanup. Intermediate same-scope UI notifications are coalesced. The previously rejected RC9 missing-row guard is absent. Native acceptance remains separate.
 

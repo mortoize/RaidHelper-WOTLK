@@ -14,7 +14,7 @@ function R:LauncherClick(button,mouse)
  if key then self:RunAction(self.profile.bindings[key]) end
 end
 function R:LauncherTooltip(t)
- t:SetText(__m("Mortoize's Raid Helper | ")..self.version,unpack(self.gold))
+ t:SetText(__m("|cff76b8e7Mortoize's|r |cffd7b56dRaid Helper|r | ")..self.version,unpack(self.gold))
  local names={calendar=self:T("Calendar","Naptár"),settings=self:T("Settings","Beállítások"),signup=self:T("My signup","Saját jelentkezésem"),new=self:T("New event","Új esemény"),sync=self:T("Sync","Szinkron"),help=self:T("Help","Súgó"),none="-"}
  for _,pair in ipairs({{"left","Left click","Bal kattintás"},{"right","Right click","Jobb kattintás"},{"shift","Shift + left","Shift + bal"},{"alt","Alt + left","Alt + bal"},{"middle","Middle click","Középső gomb"}}) do t:AddLine(self:T(pair[2],pair[3])..": "..tostring(names[self.profile.bindings[pair[1]]]),.85,.87,.9) end
  for _,e in ipairs(self:EventList()) do local own,s=self:OwnEvent(e);if own and self:Civil(e.start)>(self:ServerNow() or 0) then t:AddLine(e.title.." | "..self:DateText(e.start),unpack(self.blue));t:AddLine(s and self:ResponseText(s.response) or self:T("Published comp","Kihirdetett comp"));break end end
@@ -40,7 +40,7 @@ function R:InitLauncher()
  b:SetScript("OnDragStop",function()b.dragging=nil;b.suppress=R:Now()+.3;b:SetScript("OnUpdate",nil)end)
  self.minimapButton=b;self:PlaceMinimap()
  local L=LibStub and LibStub("LibDataBroker-1.1",true)
- if L then self.broker=L:NewDataObject("Mortoizes_RaidHelper",{type="launcher",text="Mortoize's Raid Helper",icon=self.icon,OnClick=function(frame,mouse)R:LauncherClick(frame,mouse)end,OnTooltipShow=function(t)R:LauncherTooltip(t)end}) end
+ if L then self.broker=L:NewDataObject("Mortoizes_RaidHelper",{type="launcher",text="|cff76b8e7Mortoize's|r |cffd7b56dRaid Helper|r",icon=self.icon,OnClick=function(frame,mouse)R:LauncherClick(frame,mouse)end,OnTooltipShow=function(t)R:LauncherTooltip(t)end}) end
  -- Carbonite collects this same named button. There is one frame/position owner, no second icon.
  if hooksecurefunc then hooksecurefunc(b,"SetParent",function()if b:GetParent()==Minimap then R:Later("minimapRestore",.1,function()R:PlaceMinimap()end) end end) end
  self:UpdateLauncher()

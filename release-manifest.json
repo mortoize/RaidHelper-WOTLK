@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidHelper",
   "repository": "mortoize/RaidHelper-WOTLK",
-  "version": "0.1.2-RC10",
-  "previous_version": "0.1.2-RC8",
+  "version": "0.1.3",
+  "previous_version": "0.1.2-RC11",
   "roots": [
     "Mortoizes_RaidHelper",
     "Mortoizes_RaidHelper_Documentation"
@@ -237,6 +237,15 @@
   },
   "tests": [
     [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_release_integration_gate.py"
+    ],
+    [
       "Development/localization.py",
       "--check"
     ],
@@ -293,6 +302,24 @@
     ],
     [
       "Development/test_player_guild_context.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_terminology_layout.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_design_identity.py"
     ]
   ],
   "ci_dependencies": [
@@ -328,6 +355,14 @@
     "ElvUI_InspectData",
     "ElvUI_GearLens"
   ],
-  "release_notes": "Local unchanged-scope PLAYER_GUILD_UPDATE metadata bursts use existing coalesced roster worker. Dirty permission/read barriers remain; real guild/realm/faction transitions retain immediate cleanup. No RC9 nil guard. Unpublished; native acceptance pending.",
-  "previous_local_candidate": "0.1.2-RC2"
+  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "previous_local_candidate": "0.1.2-RC2",
+  "integration": {
+    "required": true,
+    "suite": "Development/release_integration.py",
+    "lock": "Development/integration-lock.json",
+    "architecture": "Development/integration-architecture.json",
+    "selection": "candidate_contracts",
+    "schema": 2
+  }
 }

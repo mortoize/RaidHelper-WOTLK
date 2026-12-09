@@ -105,7 +105,7 @@ function R:Options()
   R:Guard(R:T("Verified Officer Note editor policy","Igazolt Officer Note szerkesztő szabályzata"),p.sender.." | r"..p.policy.revision.."\n"..table.concat(names,", ").."\n"..R:T("Use this verified public branch locally? This does not publish a policy change.","Ezt az igazolt publikus ágat használod helyben? Ez nem hirdet jogmódosítást."),{{text=R:T("Use reviewed branch","Áttekintett ág átvétele"),run=function()if R:Admin(p.sender) and R:PolicyRanksCurrent(p.policy) then R.data.policy=R:Pick(p.policy,{"revision","rankFingerprint","ranks","characters","roles","parents"});R.policyConflict=nil;R.pendingPolicy=nil;R:Changed() end end},{text=R:T("Back","Vissza"),run=function()end}})
  end}
  for i,key in ipairs({"left","right","shift","alt","middle"}) do local k=key;pages.minimap.args.content.args[k]={type="select",order=3+i,name=({left=self:T("Left click","Bal kattintás"),right=self:T("Right click","Jobb kattintás"),shift="Shift + Left",alt="Alt + Left",middle=self:T("Middle click","Középső kattintás")})[k],values={none="-",calendar=self:T("Calendar","Naptár"),settings=self:T("Settings","Beállítások"),signup=self:T("My signup","Saját jelentkezés"),new=self:T("New event","Új esemény"),help=self:T("Help","Súgó"),sync=self:T("Sync","Szinkron")},get=function()return R.profile.bindings[k]end,set=function(_,v)R.profile.bindings[k]=v end} end
- return {type="group",name=function() return __m("Mortoize's |cffd7b56dRaid|r |cff76b8e7Helper|r") end,order=96.2,childGroups="tree",args=pages}
+ return {type="group",name=function() return __m("|cff76b8e7Mortoize's|r |cffd7b56dRaid Helper|r") end,order=96.2,childGroups="tree",args=pages}
 end
 function R:InstallOptions()
  local E=ElvUI and ElvUI[1];if not E then return end

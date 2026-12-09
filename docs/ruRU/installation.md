@@ -7,6 +7,7 @@
 Папки аддонов:
 
 - `Mortoizes_RaidHelper`
+- `Mortoizes_RaidHelper_Documentation`
 
 Резервное копирование сохраненных переменных с клиентом, закрытым перед обновлением. Основные хранимые переменные: MortoizesRaidHelperDB, MortoisesRaidHelperCharDB. Сохраните папки модулей и старые настройки; не перезаписывайте WTF с чужими файлами.
 
