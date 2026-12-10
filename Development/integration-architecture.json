@@ -1359,9 +1359,9 @@
         "nativeRollOwner": 1,
         "manualRollNotice": 1
       },
-      "producer": "ElvUI_GuildDKP/RaidLootContract.lua",
+      "producer": "ElvUI_GuildDKP/RaidLootAPI.lua",
       "consumers": [
-        "Mortoizes_RaidCooldowns/PremadeLoot.lua (optional read-only adapter)",
+        "Mortoizes_RaidCooldowns/DKPLootBridge.lua (optional read-only adapter)",
         "ElvUI/Modules/Misc/LootRoll.lua (nativeRollOwnerBridge=1)"
       ],
       "storage_owner": "GuildDKP owns policy/session/history; context and callbacks are RAM snapshots. Premade owns saved roster plans; no foreign SavedVariables writes.",
