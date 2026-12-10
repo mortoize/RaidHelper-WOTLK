@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper — 한국어
 
-> 버전 `0.1.3` 문서 (정식 릴리스).
+> 버전 `0.1.4` 문서 (정식 릴리스).
 
 - [설치 및 업데이트](installation.md)
 - [빠른 시작](chapter-1.md)

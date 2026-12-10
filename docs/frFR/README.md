@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper — Français
 
-> Documentation de la version `0.1.3` (version stable).
+> Documentation de la version `0.1.4` (version stable).
 
 - [Installation et mises à jour](installation.md)
 - [Démarrage rapide](chapter-1.md)

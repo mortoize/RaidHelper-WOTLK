@@ -4,7 +4,11 @@ import contextlib,io,runpy,unittest,sys,os
 from test_runtime import Client,ROOT,SOURCE
 MRC=Path(os.environ.get('MRC_SOURCE',ROOT.parent/'Mortoizes_RaidCooldowns/Source/Mortoizes_RaidCooldowns'))
 def bridge(c):
- for name in ['Core.lua','Premade.lua','Invitations.lua','PremadeData.lua','PremadeStockTemplates.lua','PremadeTemplates.lua','PremadePolicy.lua','PremadeEditor.lua','CalendarBridge.lua']:
+ files=['Core.lua','Premade.lua','Invitations.lua','PremadeData.lua','PremadeStockTemplates.lua','PremadeTemplates.lua','PremadePolicy.lua','PremadeEditor.lua','CalendarBridge.lua']
+ toc=(MRC/'Mortoizes_RaidCooldowns.toc').read_text('utf-8-sig').splitlines()
+ for name in ['DKPLootBridge.lua','PremadeNativeRoles.lua']:
+  if name in toc:files.insert(-2,name)
+ for name in files:
   c.vm.execute((MRC/name).read_text(encoding='utf-8-sig'))
  c.run('''M=MortoizesRaidCooldowns;M.db={language="huHU"};M.RefreshWorkspace=function()end;M.RefreshPremadeEditor=function()end;M.OpenPremadeEditor=function()premadeOpened=true end;M.OpenInvitePanel=function()invitesPrepared=true end;M.StartPremade=function()error("NEVER START INVITES FROM MRH")end;A=MortoizesRaidCooldownsCalendarAPI;R:MRCBridge()''')
 def setup(c):

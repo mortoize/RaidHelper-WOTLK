@@ -1,3 +1,7 @@
+## 0.1.4 - 2026-12-10
+
+Stable Calendar and Premade integration release. The integration harness loads the actual current Premade modules and verifies subgroup, role and invite workflows. Its integration suite is an explicit mandatory CI command, alongside existing Calendar, boundary and interoperability gates. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.
+
 ## 0.1.3 - 2026-12-09
 
 Stable release of the latest maintained 0.1.2-RC12 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.

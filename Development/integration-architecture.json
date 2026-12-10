@@ -1349,6 +1349,28 @@
       "maximum_snapshot_age_seconds": 30,
       "active_build_only": true,
       "native_inspect_talents_read": false
+    },
+    "GuildDKPRaidLoot": {
+      "api": 1,
+      "global": "MortoizeGuildDKPRaidLootAPI",
+      "capabilities": {
+        "api": 1,
+        "context": 1,
+        "nativeRollOwner": 1,
+        "manualRollNotice": 1
+      },
+      "producer": "ElvUI_GuildDKP/RaidLootContract.lua",
+      "consumers": [
+        "Mortoizes_RaidCooldowns/PremadeLoot.lua (optional read-only adapter)",
+        "ElvUI/Modules/Misc/LootRoll.lua (nativeRollOwnerBridge=1)"
+      ],
+      "storage_owner": "GuildDKP owns policy/session/history; context and callbacks are RAM snapshots. Premade owns saved roster plans; no foreign SavedVariables writes.",
+      "context": "GetContext returns a copy: source PLANNED/ACTIVE/SIMULATION, status, guild/realm/raid size, selection key, policy revision, LM identity, native writer identity, desired/actual loot method and threshold, distribution, collection/settlement state, session and roles epoch.",
+      "freshness": "Consumer revalidates current guild, realm, raid size and plan/session identity; native writes revalidate current RL rights, roster GUID and native state. Roll intents bind exact roll ID/kind and expire or cancel on manual choice and terminal events.",
+      "ownership": "GetNativeRollHandling returns NONE/DKP/MANUAL without native side effects. ElvUI yields to DKP/MANUAL and notifies NotifyManualRoll before its native RollOnLoot. Only current authorized native owner writes; one Main Tank requires a validated secure user click.",
+      "absence": "Missing, old or failing optional provider preserves manual/native choice and saved Premade flags; absence never enables task takeover. Context does not overwrite the saved LM.",
+      "recovery": "Re-read optional capabilities and current context on refresh; callback tokens can unregister. Native owner resumes when compatible policy explicitly returns NONE; late/duplicate events cannot recreate cancelled intents.",
+      "versions": "API/capability values are independent of product versions; no matching release label requirement."
     }
   }
 }

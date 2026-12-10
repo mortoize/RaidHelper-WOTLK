@@ -14,7 +14,7 @@
 
 **Coordinate raid events, character offers and organizer decisions around the native WotLK Calendar.**
 
-[Download](https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.3/RaidHelper-WOTLK-0.1.3.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidHelper-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.4/RaidHelper-WOTLK-0.1.4.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidHelper-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -39,9 +39,9 @@
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [RaidHelper-WOTLK-0.1.3.zip](https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.3/RaidHelper-WOTLK-0.1.3.zip)
+**Download the installable ZIP:** [RaidHelper-WOTLK-0.1.4.zip](https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.4/RaidHelper-WOTLK-0.1.4.zip)
 
-Current version: **0.1.3** — stable release. [Release notes and SHA256 checksums](https://github.com/mortoize/RaidHelper-WOTLK/releases/tag/v0.1.3). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
+Current version: **0.1.4** — stable release. [Release notes and SHA256 checksums](https://github.com/mortoize/RaidHelper-WOTLK/releases/tag/v0.1.4). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

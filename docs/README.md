@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper
 
-> Documentation for version `0.1.3` (stable release).
+> Documentation for version `0.1.4` (stable release).
 
 ## Support development
 
