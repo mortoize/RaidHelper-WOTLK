@@ -1,3 +1,7 @@
+## 0.1.5-RC1 - 2026-12-11
+
+Builds request-local outbox protection/retention maps before serialization, preserving exact retained events, fences, cache estimates and login/logout behavior. RC release of the previously installed performance candidate PerformanceS24_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
+
 ## 0.1.4 - 2026-12-10
 
 Stable Calendar and Premade integration release. The integration harness loads the actual current Premade modules and verifies subgroup, role and invite workflows. Its integration suite is an explicit mandatory CI command, alongside existing Calendar, boundary and interoperability gates. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.

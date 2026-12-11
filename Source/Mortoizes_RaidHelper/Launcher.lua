@@ -47,7 +47,7 @@ function R:InitLauncher()
 end
 function R:UpdateLauncher()
  if not self.minimapButton then return end
- if self.profile.enabled then if #self.sendQueue>0 then self:Later("transport",.2,function()R:TransportTick()end) end;if #self.nativeQueue>0 then self:Later("nativeNext",.2,function()R:NativePump()end) end end
+ if self.profile.enabled then if self:SendQueueSize()>0 then self:Later("transport",.2,function()R:TransportTick()end) end;if #self.nativeQueue>0 then self:Later("nativeNext",.2,function()R:NativePump()end) end end
  if self.profile.minimap and self.profile.enabled then self.minimapButton:Show() else self.minimapButton:Hide() end
  local C=MortoizeCarboniteRevisited;local dock=C and C.MinimapDock
  if dock and dock.enabled and dock.RegisterButton then dock:RegisterButton(self.minimapButton);dock:RequestLayout() end

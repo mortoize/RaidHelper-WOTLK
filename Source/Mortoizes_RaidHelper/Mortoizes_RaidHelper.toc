@@ -2,7 +2,7 @@
 ## Title: |cff76b8e7Mortoize's|r |cffd7b56dRaid Helper|r
 ## Notes: Native guild Calendar, MAIN-first raid signups and explicit comp publication.
 ## Author: Mortoize
-## Version: 0.1.4
+## Version: 0.1.5-RC1
 ## Dependencies: ElvUI
 ## X-Part-Of: ElvUI
 ## OptionalDeps: ElvUI_GRM, ElvUI_InspectData, ElvUI_GearLens, Mortoizes_RaidCooldowns, ElvUI_CarboniteRevisited

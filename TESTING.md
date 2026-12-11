@@ -1,3 +1,15 @@
+## Login/logout cache pruning
+
+`python -X utf8 -B Development/test_prune_cache.py` runs actual PruneCache, codec/projections and saved-state initialization. It checks request-local outbox protection, strict server-minute/180day boundaries, pending/private/journal/quarantine protection, count/actual-byte caps, conservative codec fallback, failed read/rollback, repeated calls and restart. Outside-retention removal is selected before serialization, then committed after required retained estimates. `MRH_SOURCE` selects extracted installer bytes. Native StabilityMonitor login/logout CPU/heap/latency remains separate.
+
+## Paced paging transfer and queue fairness
+
+`python -X utf8 -B Development/test_paging_transport.py` executes two independent actual TOCs and native-paced wire delivery through the actual Sync signup producer/validator/atomic apply. It covers two-sided300valid INDEX messages, whole-message fairness with a shared FIFO for ready business mutations and page responses, first/final native-send ownership, queue/response deadlines, absence/error/reentry, ACL/membership/scope/sync/combat and failed-admission cleanup, timeout/retry and old token isolation. `MRH_SOURCE` selects installer bytes; `MRH_PAGING_LEFT_SOURCE` and `MRH_PAGING_RIGHT_SOURCE` select explicit mixed peers. Existing wire/protocol2 framing and message payloads are preserved. Large OWN_ACK/OWN_REJECT replies now use the same paging path with current-coordinator/WHISPER checks; legacy receivers retain their prior unsupported-large-reply limitation. The proposal counterexample loads the actual MRC preview API and asserts no automatic plan import. Legacy peers with their own long FIFO still have their original timeout limitation; idle mixed peers and explicit retry after their backlog drains are separate checks. Native CPU/heap/raid/combat/ACK acceptance remains separate.
+
+## Transport FIFO regression
+
+`python -X utf8 -B Development/test_transport_fifo.py` executes the actual TOC, native-paced sender and wire receiver. It checks ordered delivery, reusable 1024-packet capacity, immediate reference release, private-page ACL, independent throttles, scope cleanup, launcher/scheduler resume, diagnostics and original native-error semantics. `MRH_SOURCE` selects extracted installer bytes. Control priority/fairness and transfer deadlines remain the next B07 change; native StabilityMonitor acceptance is separate.
+
 ## Unchanged-scope metadata bursts
 
 `python -X utf8 -B Development/test_player_guild_context.py` proves same-scope147x559 coalescing, fresh permission/rank readers, real guild/realm/faction changes, immediate draft/native cleanup, stale jobs, mixed/reentrant notifications and error identity/recovery. MRH_SOURCE selects exact extracted installer bytes.

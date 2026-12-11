@@ -53,6 +53,7 @@
 !/Development/test_publication.py
 !/Development/test_rc2_design.py
 !/Development/test_runtime.py
+!/Development/test_transport_performance.py
 !/Development/test_ui_revision12.py
 !/Development/test_ui_revision13.py
 !/Development/test_ui_revision14.py
@@ -319,3 +320,10 @@
 !/Development/IntegrationFixtures/integration_mrc335.lua
 !/Development/IntegrationFixtures/integration_profiles335.lua
 !/Development/IntegrationFixtures/integration_whisper335.lua
+!/Development/test_transport_fifo.py
+
+!/Development/test_paging_transport.py
+!/Development/paging_transport_fixture.py
+
+!/Development/prune_fixture.py
+!/Development/test_prune_cache.py

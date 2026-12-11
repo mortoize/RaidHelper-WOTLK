@@ -882,7 +882,8 @@
       "responsibility": "Guild Calendar, raidjelentkezések, main-first tervezés és explicit comp publikálás.",
       "module_responsibilities": "Calendar/event/signup/planner: saját workflow; Protocol/Transport: MRH2; GRM/score/Quest olvasók; MRC bridge: jóváhagyott összetétel átadása.",
       "storage_semantics": "MortoizesRaidHelperDB account guildesemény/terv/állapot; MortoizesRaidHelperCharDB karakterhelyi beállítás. Natív Calendar szerveradat és helyi draft elkülönül.",
-      "absence_and_takeover": "GRM hiányában tényleges karakterrel tervez, nem feltételezett mainnel. MRC hiányában nincs comp-átadás, a saját terv megmarad. Publikálás vagy későbbi rosterzaj nem indíthat önkényes invite/rearrange hurkot."
+      "absence_and_takeover": "GRM hiányában tényleges karakterrel tervez, nem feltételezett mainnel. MRC hiányában nincs comp-átadás, a saját terv megmarad. Publikálás vagy későbbi rosterzaj nem indíthat önkényes invite/rearrange hurkot.",
+      "transport_contract": "RaidHelperTransport"
     },
     "Mortoizes_AutoFlood": {
       "repository": "mortoize/AutoFlood-WOTLK",
@@ -1371,6 +1372,31 @@
       "absence": "Missing, old or failing optional provider preserves manual/native choice and saved Premade flags; absence never enables task takeover. Context does not overwrite the saved LM.",
       "recovery": "Re-read optional capabilities and current context on refresh; callback tokens can unregister. Native owner resumes when compatible policy explicitly returns NONE; late/duplicate events cannot recreate cancelled intents.",
       "versions": "API/capability values are independent of product versions; no matching release label requirement."
+    },
+    "RaidHelperTransport": {
+      "protocol": 2,
+      "prefix": "MRH2",
+      "wire_fragment_bytes": 128,
+      "maximum_body_bytes": 65536,
+      "maximum_queue_packets": 1024,
+      "packet_rate_per_second": 2,
+      "byte_rate_per_second": 360,
+      "packet_token_cap": 4,
+      "byte_token_cap": 720,
+      "local_storage": "Send descriptors, lanes, lifecycle/expiry tokens and partial transfers are RAM only; business SavedVariables/native Calendar owners unchanged.",
+      "scheduling": "Finish the active wire message. Up to four bounded transport-control messages; alternate ready business/page FIFO with ordinary sync bulk. Ready state-changing messages and page responses share FIFO order.",
+      "control_body_limit_bytes": 1024,
+      "queue_deadline_seconds": 120,
+      "response_idle_seconds": 120,
+      "export_idle_seconds": 120,
+      "response_wait_owner": "Final successful TARGETGET native API return; exact import token/page/scope. Native API return is local transport progress, not business or server ACK.",
+      "large_reply_kinds": [
+        "OWN_ACK",
+        "OWN_REJECT"
+      ],
+      "large_reply_admission": "WHISPER from the current public-event signup coordinator; actual reply still validates epoch, operationID, playerKey and digest.",
+      "freshness_and_failure": "Current scope/membership/private ACL, exact import/export owners and hard expiry before send/apply; bounded cancellation, failed admission rollback, error/absence retain unsent packet and exact native error, no duplicate acceptance.",
+      "compatibility": "Existing protocol2 framing and message payloads retained. Legacy receivers still lack large reply paging (previously these replies failed sender admission); existing working mixed peers remain valid. No matching product version requirement."
     }
   }
 }

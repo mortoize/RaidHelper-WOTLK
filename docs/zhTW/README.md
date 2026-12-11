@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper — 繁體中文
 
-> 版本 `0.1.4` 文件（穩定版本）。
+> 版本 `0.1.5-RC1` 文件（RC 預先發行版本）。
 
 - [安裝和更新](installation.md)
 - [快速啟動](chapter-1.md)

@@ -1,4 +1,4 @@
-local R={version="0.1.4",schemaVersion=2,protocolVersion=2,prefix="MRH2",windows={},jobs={},sequence=0}
+local R={version="0.1.5-RC1",schemaVersion=2,protocolVersion=2,prefix="MRH2",windows={},jobs={},sequence=0}
 MortoizesRaidHelper=R
 R.gold={215/255,181/255,109/255,1};R.blue={118/255,184/255,231/255,1}
 R.icon="Interface\\AddOns\\Mortoizes_RaidHelper\\Media\\Emblem"
@@ -84,7 +84,7 @@ function R:StartPerformanceSample()
   local lines={"MRH "..R.version.." | "..string.format("%.1fs",R:Now()-sample.started),R:T("Inclusive CPU times; nested methods overlap. No scriptProfile setting was changed.","Összesített CPU-idők; a beágyazott hívások átfednek. A scriptProfile beállítás nem változott.")}
   table.sort(sample.fps);if #sample.fps>0 then lines[#lines+1]=string.format("FPS min / median / max: %.1f / %.1f / %.1f",sample.fps[1],sample.fps[math.ceil(#sample.fps/2)],sample.fps[#sample.fps]) end
   for _,name in ipairs({"NativeEvent","RefreshRoster","ReceivePacket","TransportTick","ResumeIndexWork","ScheduleReminders","RefreshCalendar","OwnCharacters"}) do local m=sample.methods[name];if m then lines[#lines+1]=string.format("%s: %d calls | %.2fms total | %.2fms max",name,m.calls,m.ms,m.maximum) end end
-  local jobs=0;for _ in pairs(R.jobs) do jobs=jobs+1 end;lines[#lines+1]=string.format("Jobs: %d | Calendar queue: %d | Send queue: %d",jobs,#R.nativeQueue,#R.sendQueue)
+  local jobs=0;for _ in pairs(R.jobs) do jobs=jobs+1 end;lines[#lines+1]=string.format("Jobs: %d | Calendar queue: %d | Send queue: %d",jobs,#R.nativeQueue,R:SendQueueSize())
   lines[#lines+1]=R:T("This measures MRH work, not the CPU cost of every addon.","Ez az MRH munkáját méri, nem az összes addon CPU-költségét.")
   R:Guard(R:T("Performance sample","Teljesítménymérés"),table.concat(lines,"\n"),{{text=R:T("Close","Bezárás"),run=function()end}})
  end

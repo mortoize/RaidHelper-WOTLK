@@ -216,23 +216,37 @@ function R:PruneCache()
  if not self.data then return end;local now=self:ServerNow();if not now then return end
  for id,item in pairs(self.outbox or {}) do if item.state=="ack" and item.savedAt and now-item.savedAt>180*1440 then self.outbox[id]=nil end end
  for id,operation in pairs(self.data.operations) do if operation.at and now-operation.at>180*1440 then self.data.operations[id]=nil end end
- local candidates={};for id,e in pairs(self.data.events) do local age=self:Civil(e.start)-now;local pinned=self.db.organizerPrivate[id] or self.db.journal[id] or self.db.nativeQuarantine[self.scope..":"..id]
+ local candidates,outside={},{};local referenced,pending
+ for id,e in pairs(self.data.events) do local age=self:Civil(e.start)-now;local pinned=self.db.organizerPrivate[id] or self.db.journal[id] or self.db.nativeQuarantine[self.scope..":"..id]
   if self:NameKey(e.coordinator)==self:NameKey(self.name) and age>= -180*1440 then pinned=true end
-  for _,o in pairs(self.outbox) do if o.request.eventID==id and (o.state~="ack" or age>= -180*1440) then pinned=true end end
-  if not pinned then candidates[#candidates+1]={id=id,time=self:Civil(e.start),outside=age>self.profile.retentionFuture*1440 or age< -self.profile.retentionPast*1440} end
+  -- Build only for this call, after the same first-event reads as the old scan.
+  -- Empty event sets do not inspect request bodies; pending rows never age out.
+  if not referenced then
+   referenced,pending={},{}
+   for _,o in pairs(self.outbox) do local eventID=o.request.eventID
+    if eventID~=nil and self.data.events[eventID] then referenced[eventID]=true;if o.state~="ack" then pending[eventID]=true end end
+   end
+  end
+  if pending[id] or referenced[id] and age>= -180*1440 then pinned=true end
+  if not pinned then
+   local remove=age>self.profile.retentionFuture*1440 or age< -self.profile.retentionPast*1440
+   candidates[#candidates+1]={id=id,time=self:Civil(e.start),outside=remove};if remove then outside[id]=true end
+  end
  end
  table.sort(candidates,function(a,b)if a.outside~=b.outside then return a.outside end;return a.time<b.time end)
  local count,total,sizes=0,0,{}
- -- Estimate each bounded record separately. A whole-guild object intentionally
- -- exceeds the wire codec's node limit and is not a valid transport message.
+ -- Outside-retention candidates are already certain to leave. Estimate only
+ -- potential survivors, but apply no event deletion until every estimate succeeds.
  for id,e in pairs(self.data.events) do
+  if not outside[id] then
   local body=self:Encode(self:PublicEvent(e));local size=body and #body or 65536
   local public=self.data.public[id];if public then local b=self:Encode(public);size=size+(b and #b or 65536) end
   for _,s in pairs(self.data.signups[id] or {}) do local b=self:Encode(self:PublicSignup(s));size=size+(b and #b or 16384) end
   sizes[id]=size;count=count+1;total=total+size
+  end
  end
  for _,v in ipairs(candidates) do
-  if v.outside or count>100 or total>16777216 then local e=self.data.events[v.id];self.data.tombstones[v.id]=self.data.tombstones[v.id] or {epoch=e.epoch,revision=e.revision,kind="cacheFence"};self.data.events[v.id]=nil;self.data.signups[v.id]=nil;self.data.public[v.id]=nil;count=count-1;total=total-sizes[v.id] end
+  if v.outside or count>100 or total>16777216 then local e=self.data.events[v.id];self.data.tombstones[v.id]=self.data.tombstones[v.id] or {epoch=e.epoch,revision=e.revision,kind="cacheFence"};self.data.events[v.id]=nil;self.data.signups[v.id]=nil;self.data.public[v.id]=nil;if not v.outside then count=count-1;total=total-sizes[v.id] end end
  end
  self.cacheFull=total>16777216 or count>100;self.cacheBytes=total
 end
