@@ -327,3 +327,7 @@
 
 !/Development/prune_fixture.py
 !/Development/test_prune_cache.py
+
+# Mandatory shared Lua 5.1/LuaJIT compatibility checks.
+!/Development/lua_compat.py
+!/Development/test_lua_compat.py

@@ -341,6 +341,15 @@
     ],
     [
       "Development/test_prune_cache.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lua_compat.py"
     ]
   ],
   "ci_dependencies": [
