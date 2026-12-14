@@ -1,6 +1,6 @@
 # Mortoizes_RaidHelper — English
 
-> Documentation for version `0.1.5-RC1` (RC prerelease).
+> Documentation for version `0.1.5-RC2` (RC prerelease).
 
 - [Installation and updates](installation.md)
 - [Quick start](chapter-1.md)
