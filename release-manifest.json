@@ -388,7 +388,7 @@
     "ElvUI_InspectData",
     "ElvUI_GearLens"
   ],
-  "release_notes": "Uses available native rotate/shift/bit functions for SHA-256, with arithmetic fallbacks and a per-call reusable schedule. Digest/wire bytes and SavedVariables stay compatible.",
+  "release_notes": "Uses available native rotate/shift/bit functions for SHA-256, with arithmetic fallbacks and a per-call reusable schedule. Digest/wire bytes and SavedVariables stay compatible. Installer links and accepted-state documentation refreshed.",
   "previous_local_candidate": "0.1.2-RC2",
   "integration": {
     "required": true,
