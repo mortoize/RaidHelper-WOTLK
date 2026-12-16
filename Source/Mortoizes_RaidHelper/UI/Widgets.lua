@@ -94,7 +94,8 @@ function R:RelayerWidgets()
  for _,controls in ipairs({self.dropdownControls or {},self.widgetControls or {}}) do for _,control in ipairs(controls) do if control:IsVisible() and control.mrhRelayer then control.mrhRelayer() end end end
 end
 function R:MultiInput(parent,text,x,y,width,height,change,limit)
- local widget=self:WidgetGUI():Create("MultiLineEditBox");widget:SetLabel("");widget:DisableButton(true);widget:SetNumLines(6);widget:SetMaxLetters(limit or 1024)
+ local gui=self:WidgetGUI();local kind=gui:GetWidgetVersion("MultiLineEditBox-ElvUI")and"MultiLineEditBox-ElvUI"or"MultiLineEditBox"
+ local widget=gui:Create(kind);widget:SetLabel("");widget:DisableButton(true);widget:SetNumLines(6);widget:SetMaxLetters(limit or 1024)
  local frame=self:OwnWidget(widget,parent,x,y,width);widget:SetHeight(height or 132)
  local edit=widget.editBox;edit.mrhInputFrame=frame;edit.mrhWidget=widget;edit:SetAutoFocus(false);self:Font(edit);self:SetInput(edit,text)
  self:BindFocus(edit,nil,function()return widget.scrollFrame.backdrop or widget.scrollBG end)
@@ -111,7 +112,7 @@ end
 function R:WidgetGUI()
  local gui=LibStub and LibStub("AceGUI-3.0",true)
  if (not self.widgetsChecked or not gui or not gui.GetWidgetVersion or not gui:GetWidgetVersion("Dropdown")) and LoadAddOn and not self.loadingWidgets then
-  self.loadingWidgets=true;pcall(LoadAddOn,"ElvUI_OptionsUI");self.loadingWidgets=nil;self.widgetsChecked=true;gui=LibStub and LibStub("AceGUI-3.0",true)
+  self.loadingWidgets=true;pcall(LoadAddOn,"ElvUI_Options");self.loadingWidgets=nil;self.widgetsChecked=true;gui=LibStub and LibStub("AceGUI-3.0",true)
  end
  return gui and gui.GetWidgetVersion and gui:GetWidgetVersion("Dropdown") and gui or nil
 end

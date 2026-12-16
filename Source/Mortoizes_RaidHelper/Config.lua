@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local function __m(value) local L=_G["Mortoizes_RaidHelper_DocumentationLocale"];return L and L:Source(value)or value end
 local R=MortoizesRaidHelper
 local sectionLeases=setmetatable({},{__mode="k"})
@@ -10,7 +15,7 @@ function R:ConfigControls(root)
  for _,base in ipairs({"EditBox","MultiLineEditBox"}) do
   local kind="MRH"..base
   if not gui:GetWidgetVersion(kind) then gui:RegisterWidgetType(kind,function()
-   local w=gui:Create(base);w.type=kind;local acquire,release=w.OnAcquire,w.OnRelease
+   local w=gui:Create(MortoizeNativeWidget(gui,base));w.type=kind;local acquire,release=w.OnAcquire,w.OnRelease
    local function border()local f=w.scrollBG or w.frame;return f and (f.backdrop or f) end
    local function gold()
     local b=border();if not w.mrhLease or not b or not b.SetBackdropBorderColor then return end
@@ -116,5 +121,5 @@ function R:OpenSettings(page)
  local E=ElvUI and ElvUI[1];if not E then self:Notice(self:ErrorText("NO_ELVUI"));return end
  if self:Combat() then self:Later("settings",1,function()R:OpenSettings(page)end);self:Notice(self:T("Settings open after combat.","A beállítások harc után nyílnak meg."));return end
  self:InstallOptions();local D=E.Libs and E.Libs.AceConfigDialog
- if D and D.OpenFrames and D.OpenFrames.ElvUI then D:SelectGroup("ElvUI","mortoizesRaidHelper",page or "overview") else E:ToggleOptionsUI("mortoizesRaidHelper,"..(page or "overview")) end
+ if D and D.OpenFrames and D.OpenFrames.ElvUI then D:SelectGroup("ElvUI","mortoizesRaidHelper",page or "overview") else E:MortoizeOpenOptions("mortoizesRaidHelper,"..(page or "overview")) end
 end

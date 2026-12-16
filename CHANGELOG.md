@@ -1,3 +1,7 @@
+## 0.1.7-RC1
+
+ElvUI7 cohort adapters and compatibility documentation. Ingame acceptance pending.
+
 ## 0.1.5-RC2 - 2026-12-14
 
 Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.

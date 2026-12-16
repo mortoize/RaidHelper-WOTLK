@@ -117,10 +117,12 @@ function dropdownEntries(f)
 end
 function IsShiftKeyDown()return shift end;function IsAltKeyDown()return alt end;function IsControlKeyDown()return ctrl end
 function PlaySound(v)lastSound=v end
-ElvUI={{db={general={fontSize=12,fontStyle="OUTLINE"}},media={normFont=STANDARD_TEXT_FONT},Options={args={}},GetModule=function()return {HandleButton=function(_,f)f.nativeButton=true end,HandleCheckBox=function(_,f)f.nativeCheck=true end,HandleScrollBar=function(_,f)f.nativeScroll=true end,HandleDropDownBox=function(_,f)f.nativeDrop=true end}end,CreateMover=function(_,f,name)CreateFrame("Frame",name,UIParent);f.mover=_G[name] end,ToggleOptionsUI=function(_,v)openedOptions=v end}}
+ElvUI={{db={general={fontSize=12,fontStyle="OUTLINE"}},media={normFont=STANDARD_TEXT_FONT},Options={args={}},GetModule=function()return {HandleButton=function(_,f)f.nativeButton=true end,HandleCheckBox=function(_,f)f.nativeCheck=true end,HandleScrollBar=function(_,f)f.nativeScroll=true end,HandleDropDownBox=function(_,f)f.nativeDrop=true end}end,CreateMover=function(_,f,name)CreateFrame("Frame",name,UIParent);f.mover=_G[name] end,MortoizeOpenOptions=function(_,v)openedOptions=v end}}
 -- Portable AceGUI interface recorder. Actual Dropdown/Pullout and item bodies
 -- are exercised separately in the installed-library native integration test.
-local gui={serial=0};function gui:GetWidgetVersion()return 1 end
+local gui={serial=0,versions={},constructors={}}
+function gui:GetWidgetVersion(kind)if self.versions[kind]then return self.versions[kind]end;if kind=='CheckBox'or kind=='MultiLineEditBox'or kind=='Dropdown'then return 1 end end
+function gui:RegisterWidgetType(kind,constructor,version)self.versions[kind]=version;self.constructors[kind]=constructor end
 function gui:Create(kind)
  self.serial=self.serial+1
  local frame=CreateFrame("Frame","FixtureDropdown"..self.serial,UIParent);local w={frame=frame,callbacks={},list={},order={}};frame:SetSize(200,26)

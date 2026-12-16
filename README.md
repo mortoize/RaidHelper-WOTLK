@@ -14,7 +14,7 @@
 
 **Coordinate raid events, character offers and organizer decisions around the native WotLK Calendar.**
 
-[Download](https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.6-RC1/RaidHelper-WOTLK-0.1.6-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidHelper-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.7-RC1/RaidHelper-WOTLK-0.1.6-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidHelper-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -86,3 +86,5 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+ElvUI7 feature candidate: see [required versions and upgrade/downgrade instructions](COMPATIBILITY.md). Native acceptance is pending.

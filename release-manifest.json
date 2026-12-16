@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidHelper",
   "repository": "mortoize/RaidHelper-WOTLK",
-  "version": "0.1.6-RC1",
-  "previous_version": "0.1.5-RC2",
+  "version": "0.1.7-RC1",
+  "previous_version": "0.1.6-RC1",
   "roots": [
     "Mortoizes_RaidHelper",
     "Mortoizes_RaidHelper_Documentation"
@@ -233,7 +233,8 @@
     "Mortoizes_RaidHelper/docs/zhTW/installation.md": "docs/zhTW/installation.md",
     "Mortoizes_RaidHelper/docs/zhTW/localization.md": "docs/zhTW/localization.md",
     "Mortoizes_RaidHelper_Documentation/GuideData.lua": "Source/Mortoizes_RaidHelper_Documentation/GuideData.lua",
-    "Mortoizes_RaidHelper_Documentation/Mortoizes_RaidHelper_Documentation.toc": "Source/Mortoizes_RaidHelper_Documentation/Mortoizes_RaidHelper_Documentation.toc"
+    "Mortoizes_RaidHelper_Documentation/Mortoizes_RaidHelper_Documentation.toc": "Source/Mortoizes_RaidHelper_Documentation/Mortoizes_RaidHelper_Documentation.toc",
+    "Mortoizes_RaidHelper/COMPATIBILITY.md": "COMPATIBILITY.md"
   },
   "tests": [
     [
@@ -353,6 +354,9 @@
     ],
     [
       "Development/test_digest_kernel.py"
+    ],
+    [
+      "Development/elvui7_gate.py"
     ]
   ],
   "ci_dependencies": [
@@ -380,6 +384,11 @@
       "repository": "mortoize/GearLens-WOTLK",
       "directory": "ElvUI_GearLens",
       "commit": "71f3a4e8620b869bbf59ef6026f217bff658734e"
+    },
+    {
+      "repository": "mortoize/ElvUI",
+      "commit": "52afcbcd0429596157ebaeb90d04e7b1916e48c0",
+      "directory": "_ElvUI7"
     }
   ],
   "dependency_addons": [
@@ -388,7 +397,7 @@
     "ElvUI_InspectData",
     "ElvUI_GearLens"
   ],
-  "release_notes": "Uses available native rotate/shift/bit functions for SHA-256, with arithmetic fallbacks and a per-call reusable schedule. Digest/wire bytes and SavedVariables stay compatible. Installer links and accepted-state documentation refreshed.",
+  "release_notes": "ElvUI7 cohort compatibility: idempotent native options entry and native widget adapters; reviewed owner boundaries retained. See COMPATIBILITY.md. Native acceptance pending.",
   "previous_local_candidate": "0.1.2-RC2",
   "integration": {
     "required": true,
@@ -397,5 +406,11 @@
     "architecture": "Development/integration-architecture.json",
     "selection": "candidate_contracts",
     "schema": 2
+  },
+  "compatibility": {
+    "cohort": "2026.12.16-Mortoize-ElvUI7-RC1",
+    "elvui_api": 1,
+    "elvui_native_version": "7.01",
+    "source_commit": "4f7e28a5a26c5f462e64d339c493cc5fa8229e87"
   }
 }

@@ -68,8 +68,8 @@ class CalendarEngineTests(unittest.TestCase):
   c=self.client();c.run('''local marker=R:Marker(e);assert(R:ReadMarker(marker).version==2);assert(not R:ReadMarker(marker.."\\n"..marker));assert(not R:ReadMarker(marker:gsub(":1:",":999999999999999:",1)));local old="[MRH1:"..e.id..":Leader:1:0:-]";assert(R:ReadMarker(old).version==1)''')
 
  def test_supplied_gc_hook_preserves_new_marker(self):
-  c=self.client();path=ROOT.parents[1]/'BACKUP/GroupCalendar/GC5ScheduleLib.lua'
-  if not path.is_file():self.skipTest('Local GroupCalendar reference not present')
+  c=self.client();path=ROOT/'Development/References/GC5ScheduleLib.lua'
+  assert path.is_file(),'Pinned GroupCalendar comparison reference required'
   text=path.read_text(encoding='utf-8-sig')
   c.run('GroupCalendar={_WoWCalendar={}}')
   for symbol in ['GroupCalendar._WoWCalendar:ProcessTitle','GroupCalendar._WoWCalendar:ProcessDescription']:
@@ -141,7 +141,7 @@ class CalendarEngineTests(unittest.TestCase):
 
  def test_original_framexml_new_event_is_success_not_form_ready(self):
   c=self.client();reference=ROOT/'Development/References/Blizzard_Calendar_335.lua'
-  if not reference.is_file():self.skipTest('Local original FrameXML reference not present')
+  assert reference.is_file(),'Pinned original FrameXML comparison reference required'
   text=reference.read_text(encoding='utf-8-sig')
   c.vm.execute(re.search(r'^function CalendarCreateEventFrame_OnEvent\(.*?^end\s*$',text,re.M|re.S)[0])
   c.run('''CalendarCreateEventFrame=CreateFrame("Frame",nil,UIParent);local f=CalendarCreateEventFrame;local hidden=0;CalendarFrame_HideEventFrame=function(frame)hidden=hidden+1;frame:Hide()end;f:Show();CalendarCreateEventFrame_OnEvent(f,"CALENDAR_NEW_EVENT",true);assert(f:IsShown() and hidden==0);CalendarCreateEventFrame_OnEvent(f,"CALENDAR_NEW_EVENT",false);assert(not f:IsShown() and hidden==1 and native.writes==1)''')

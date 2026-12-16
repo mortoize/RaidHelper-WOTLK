@@ -1,0 +1,13 @@
+{
+  "purpose": "Offline original-client comparison fixtures; no live game execution or SavedVariables.",
+  "sources": {
+    "GroupCalendar": {
+      "reference": "Development\\References\\GC5ScheduleLib.lua",
+      "sha256": "ff3585ab27bf7fb507906ebd478da299f84bea380ec9797998f210ae2ce56fff"
+    },
+    "FrameXML": {
+      "reference": "Development\\References\\Blizzard_Calendar_335.lua",
+      "sha256": "63fddfb8549f93c789b2cf156c6c309299502d0faf6feff6cce077b751a4fc51"
+    }
+  }
+}
