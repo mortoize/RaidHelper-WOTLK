@@ -55,3 +55,6 @@ Shared InspectData snapshots/metrics reach GRM without a second inspect or forei
 - `python -m unittest discover -s Development -p test_integration.py`
 
 Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.
+
+
+0.1.6-RC1: `python -B Development/test_digest_kernel.py` compares the actual installer kernel with the frozen previous implementation on real Lua 5.1 and LuaJIT 2.1. Kernel timing is a host microbenchmark, not a raid/FPS claim.

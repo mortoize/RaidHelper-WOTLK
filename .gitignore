@@ -331,3 +331,6 @@
 # Mandatory shared Lua 5.1/LuaJIT compatibility checks.
 !/Development/lua_compat.py
 !/Development/test_lua_compat.py
+
+!/Development/test_digest_kernel.py
+!/Development/fixtures/digest_before.lua

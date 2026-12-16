@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidHelper",
   "repository": "mortoize/RaidHelper-WOTLK",
-  "version": "0.1.5-RC2",
-  "previous_version": "0.1.5-RC1",
+  "version": "0.1.6-RC1",
+  "previous_version": "0.1.5-RC2",
   "roots": [
     "Mortoizes_RaidHelper",
     "Mortoizes_RaidHelper_Documentation"
@@ -350,6 +350,9 @@
       "Development",
       "-p",
       "test_lua_compat.py"
+    ],
+    [
+      "Development/test_digest_kernel.py"
     ]
   ],
   "ci_dependencies": [
@@ -385,7 +388,7 @@
     "ElvUI_InspectData",
     "ElvUI_GearLens"
   ],
-  "release_notes": "Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.",
+  "release_notes": "Uses available native rotate/shift/bit functions for SHA-256, with arithmetic fallbacks and a per-call reusable schedule. Digest/wire bytes and SavedVariables stay compatible.",
   "previous_local_candidate": "0.1.2-RC2",
   "integration": {
     "required": true,

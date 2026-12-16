@@ -19,12 +19,14 @@
     "Development/fixtures/approved-emblem-128.png",
     "Development/fixtures/client.lua",
     "Development/fixtures/cold_calendar.lua",
+    "Development/fixtures/digest_before.lua",
     "Development/fixtures/native_calendar.lua",
     "Development/integration-architecture.json",
     "Development/integration-lock.json",
     "Development/integration_contracts.py",
     "Development/lazy_localization.py",
     "Development/localization.py",
+    "Development/lua_compat.py",
     "Development/paging_transport_fixture.py",
     "Development/prune_fixture.py",
     "Development/publication.py",
@@ -37,10 +39,12 @@
     "Development/test_calendar_localization.py",
     "Development/test_client_compatibility.py",
     "Development/test_design_identity.py",
+    "Development/test_digest_kernel.py",
     "Development/test_display_labels.py",
     "Development/test_integration.py",
     "Development/test_lazy_documentation.py",
     "Development/test_localization.py",
+    "Development/test_lua_compat.py",
     "Development/test_native_ui.py",
     "Development/test_paging_transport.py",
     "Development/test_plain_calendar.py",
@@ -291,8 +295,6 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/lua_compat.py",
-    "Development/test_lua_compat.py"
+    "requirements-ci.txt"
   ]
 }

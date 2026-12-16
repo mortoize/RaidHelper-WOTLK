@@ -204,3 +204,8 @@ Implemented the accepted native Calendar / MAIN-first signup / private MRC bridg
 Unchanged guild/realm/faction metadata notifications queue the existing roster worker. Fresh readers and permissions flush dirty data before use. Real scope changes keep immediate native/draft/job cleanup. Intermediate same-scope UI notifications are coalesced. The previously rejected RC9 missing-row guard is absent. Native acceptance remains separate.
 
 > Local unpublished candidate **0.1.2-RC8**: guild roster bursts coalesce; permission decisions still read fresh roster/rank data. Published download links below remain the last public release.
+
+
+## 0.1.6-RC1 (development candidate)
+
+Uses available native rotate/shift/bit functions for SHA-256, with arithmetic fallbacks and a per-call reusable schedule. Digest/wire bytes and SavedVariables stay compatible. Native client acceptance pending.
