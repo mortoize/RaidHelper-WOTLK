@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 -- Select only at the native constructor boundary; base retains its semantic kind.
 local function MortoizeNativeWidget(gui,kind)
  if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
@@ -121,5 +130,5 @@ function R:OpenSettings(page)
  local E=ElvUI and ElvUI[1];if not E then self:Notice(self:ErrorText("NO_ELVUI"));return end
  if self:Combat() then self:Later("settings",1,function()R:OpenSettings(page)end);self:Notice(self:T("Settings open after combat.","A beállítások harc után nyílnak meg."));return end
  self:InstallOptions();local D=E.Libs and E.Libs.AceConfigDialog
- if D and D.OpenFrames and D.OpenFrames.ElvUI then D:SelectGroup("ElvUI","mortoizesRaidHelper",page or "overview") else E:MortoizeOpenOptions("mortoizesRaidHelper,"..(page or "overview")) end
+ if D and D.OpenFrames and D.OpenFrames.ElvUI then MortoizeSelectGroup(D, "ElvUI","mortoizesRaidHelper",page or "overview") else E:MortoizeOpenOptions("mortoizesRaidHelper,"..(page or "overview")) end
 end

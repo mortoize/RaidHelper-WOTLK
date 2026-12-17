@@ -20,6 +20,7 @@
     "Development/References/Blizzard_Calendar_335.lua",
     "Development/References/GC5ScheduleLib.lua",
     "Development/References/INPUTS.json",
+    "Development/elvui7_gate.py",
     "Development/fixtures/approved-emblem-128.png",
     "Development/fixtures/client.lua",
     "Development/fixtures/cold_calendar.lua",
@@ -45,6 +46,7 @@
     "Development/test_design_identity.py",
     "Development/test_digest_kernel.py",
     "Development/test_display_labels.py",
+    "Development/test_ec_navigation.py",
     "Development/test_integration.py",
     "Development/test_lazy_documentation.py",
     "Development/test_localization.py",
@@ -299,7 +301,6 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/elvui7_gate.py"
+    "requirements-ci.txt"
   ]
 }

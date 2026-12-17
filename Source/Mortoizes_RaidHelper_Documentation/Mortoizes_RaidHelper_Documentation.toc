@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cff76b8e7Mortoize's|r |cffd7b56dRaid Helper|r - Documentation
-## Version: 0.1.7-RC1
+## Version: 0.1.8-RC1
 ## Dependencies: Mortoizes_RaidHelper
 ## LoadOnDemand: 1
 GuideData.lua
